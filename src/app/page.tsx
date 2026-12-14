@@ -6,6 +6,12 @@ import styles from './page.module.css'
 
 const PROPOSALS = [
   {
+    href: '/proposals/kupui-ofitsiine.html',
+    title: 'Купуй Офіційне',
+    desc: 'КП: Telegram-бот на коді, адмінпанель і канал',
+    tag: 'КП',
+  },
+  {
     href: '/proposals/filo-estate.html',
     title: 'Filo Estate',
     desc: 'Комерційна пропозиція TeleBots × Filo Estate',

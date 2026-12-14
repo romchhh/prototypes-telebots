@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Купуй Офіційне: бот і канал</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#0e0e10;--line:#262629;--text:#f5f5f4;--muted:#9b9ba1;--accent:#ff7a3d;--alt:#f5f5f4;--r:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:500 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:22px;padding-bottom:22px}
+.logo{font-weight:800;letter-spacing:-.02em}
+.logo i{color:var(--accent);font-style:normal}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:12px 24px;color:var(--text);text-decoration:none;font:700 14px Manrope,sans-serif;background:none;cursor:pointer}
+.btn.fill{background:var(--text);color:#000;border-color:var(--text)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header{padding:80px 0 56px;background:radial-gradient(60% 70% at 80% 10%,rgba(255,122,61,.22),transparent 70%)}
+.tag{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.14em}
+h1{font-size:clamp(40px,7.5vw,88px);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:18px 0 24px;max-width:900px}
+h2{font-size:clamp(30px,4.5vw,52px);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin-bottom:16px}
+h3{font-size:21px;letter-spacing:-.02em;line-height:1.3;margin-bottom:10px}
+.lead{color:var(--muted);font-size:18px;max-width:640px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 56px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;min-width:0}
+.big{display:block;font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.num{display:block;color:var(--accent);font-weight:800;margin-bottom:12px}
+.intro{color:var(--muted);max-width:660px;margin-bottom:36px}
+.card p,.card li{color:var(--muted)}
+ul{list-style:none}
+li{position:relative;padding-left:20px;margin-top:8px}
+li:before{content:"";position:absolute;left:0;top:.68em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.flow{display:flex;align-items:stretch;gap:10px;margin-top:18px}
+.flow div{flex:1;border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14px;font-weight:700}
+.flow b{align-self:center;color:var(--accent)}
+.gantt{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:250px 1fr;gap:16px;align-items:center;font-size:14px}
+.row small{display:block;color:var(--muted)}
+.track{position:relative;height:16px;background:#1b1b1e;border-radius:99px}
+.track span{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--accent)}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.switch{display:inline-flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.switch .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#000}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:Manrope,sans-serif;fill:var(--muted);font-size:13px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:20px;font-size:14px;margin-bottom:12px}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:var(--c)}
+.bar{margin-top:18px}
+.bar div{display:flex;height:28px;border-radius:8px;overflow:hidden;margin-top:6px}
+.bar i{display:block}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:16px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:13px}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+tfoot td{font-weight:800;font-size:20px;border:0}
+.final{background:var(--text);color:#000;border-radius:32px;padding:48px;margin:24px 0 64px}
+.final p{max-width:680px}
+@media(max-width:860px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:6px}.flow{flex-direction:column}.flow b{transform:rotate(90deg)}}
+@media(max-width:480px){.g4{grid-template-columns:1fr}.card{padding:22px}.final{padding:28px}nav .btn{display:none}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.actions,.switch,nav .btn{display:none}.card,.row,.final{break-inside:avoid}section{padding:32px 0}}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <div class="logo">Купуй Офіційне<i>.</i></div>
+  <a class="btn" href="#price">Вартість і терміни</a>
+</nav>
+
+<header>
+<div class="wrap">
+  <p class="tag">Комерційна пропозиція</p>
+  <h1>Telegram-бот на власному коді та живий канал</h1>
+  <p class="lead">Переносимо бота з конструктора, даємо вам повний контроль через адмінпанель і запускаємо канал, який продає з першого дня.</p>
+  <div class="actions">
+    <a class="btn fill" href="#price">Переглянути вартість</a>
+    <a class="btn" href="#plan">Етапи роботи</a>
+  </div>
+  <div class="grid g4">
+    <div class="card"><span class="big">$450</span><p>бот, адмінпанель і канал</p></div>
+    <div class="card"><span class="big">10–15</span><p>робочих днів на реалізацію</p></div>
+    <div class="card"><span class="big">$14</span><p>на місяць за супровід</p></div>
+    <div class="card"><span class="big">+$250</span><p>AI-модуль, за бажанням</p></div>
+  </div>
+</div>
+</header>
+
+<main class="wrap">
+<section>
+  <span class="num">01/</span>
+  <h2>Чат-бот на коді</h2>
+  <p class="intro">Поточного бота повністю переписуємо й переносимо з платформи-конструктора.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Telegram-бот</h3><ul><li>Усі поточні задачі</li><li>Швидша та стабільніша робота</li><li>Без залежності від стороннього сервісу</li></ul></div>
+    <div class="card"><h3>Адмінпанель</h3><ul><li>Статистика та аналітика</li><li>Розсилки</li><li>Керування каналом і користувачами</li></ul></div>
+    <div class="card"><h3>Запуск</h3><ul><li>Перенесення даних і налаштування</li><li>Повне тестування</li><li>Подальша оптимізація</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <span class="num">02/</span>
+  <h2>Канал і просування</h2>
+  <p class="intro">Прив'язуємо канал до бота, оформлюємо його, наповнюємо першими постами і базою підписників ще до старту. Нова аудиторія бачить активний канал, а не порожню стрічку.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Варіант А: бонус за підписку</h3><p>М'який сценарій: користувач сам вирішує, чи підписуватись.</p>
+      <div class="flow"><div>Розсилка в боті</div><b>→</b><div>Пропозиція бонусу</div><b>→</b><div>Підписка на канал</div></div></div>
+    <div class="card"><h3>Варіант Б: обов'язкова підписка</h3><p>Підписка є умовою користування ботом.</p>
+      <div class="flow"><div>Вхід у бот</div><b>→</b><div>Перевірка підписки</div><b>→</b><div>Доступ до бота</div></div></div>
+  </div>
+  <p class="intro" style="margin:24px 0 0">Можемо запустити обидва варіанти та порівняти: приріст підписників, відписки й активність у боті.</p>
+</section>
+
+<section>
+  <span class="num">03/</span>
+  <h2>AI-ведення каналу</h2>
+  <p class="intro">Опціональний модуль. Не впливає на основний функціонал бота і підключається будь-коли згодом.</p>
+  <div class="card">
+    <h3>Як канал наповнюється без вашої участі</h3>
+    <div class="flow"><div>Парсинг новин по темі</div><b>→</b><div>OpenAI генерує пост</div><b>→</b><div>Додається фото</div><b>→</b><div>Публікація в каналі</div></div>
+    <p style="margin-top:18px">Стрічка новин виходить паралельно з вашими власними постами. Розробка $250, токени $25 на місяць.</p>
+  </div>
+</section>
+
+<section id="plan">
+  <span class="num">04/</span>
+  <h2>Етапи роботи</h2>
+  <p class="intro">Орієнтовний графік для максимального терміну в 15 робочих днів.</p>
+  <div class="card">
+    <div class="gantt" id="gantt"></div>
+    <div class="row" style="margin-top:12px"><span></span><div class="axis"><span>День 1</span><span>5</span><span>10</span><span>15</span></div></div>
+  </div>
+</section>
+
+<section id="price">
+  <span class="num">05/</span>
+  <h2>Вартість і терміни</h2>
+  <p class="intro">Оберіть комплектацію, і графіки та таблиця перерахуються.</p>
+  <div class="switch" role="group" aria-label="Комплектація">
+    <button class="btn" data-ai="0" aria-pressed="false">Бот і канал</button>
+    <button class="btn" data-ai="1" aria-pressed="true">З AI-модулем</button>
+  </div>
+  <div class="grid g2">
+    <div class="card table">
+      <table>
+        <thead><tr><th>Що входить</th><th>Вартість</th></tr></thead>
+        <tbody>
+          <tr><td>Бот на коді та адмінпанель</td><td>$450</td></tr>
+          <tr><td>Оформлення, наповнення каналу, запуск просування</td><td>входить</td></tr>
+          <tr class="ai"><td>AI-ведення каналу</td><td>$250</td></tr>
+        </tbody>
+        <tfoot><tr><td>Разом за розробку</td><td id="once"></td></tr></tfoot>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Щомісячні платежі: <span id="monthly"></span></h3>
+      <p>Супровід: сервер, база даних, адмінпанель.<span class="ai"> Окремо токени для AI-модуля.</span></p>
+      <div class="bar"><p>Витрати за перший рік: <b id="year"></b></p><div id="split"></div></div>
+      <div class="legend" style="margin-top:14px"><span style="--c:var(--accent)">Розробка</span><span style="--c:var(--alt)">12 місяців платежів</span></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Сукупні витрати за 12 місяців</h3>
+    <div class="legend"><span style="--c:var(--accent)">Обрана комплектація</span><span style="--c:#66666d">Інша комплектація</span></div>
+    <svg id="chart" viewBox="0 0 640 300" role="img" aria-label="Графік сукупних витрат за 12 місяців"></svg>
+    <p style="font-size:13px">Розрахунок: разова оплата плюс щомісячні платежі з першого місяця.</p>
+  </div>
+</section>
+
+<section>
+  <span class="num">06/</span>
+  <h2>Що потрібно для старту</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Доступ до платформи</h3><p>Логін і пароль до поточного конструктора з усіма даними.</p></div>
+    <div class="card"><h3>Ключі підключення</h3><p>API-токени та інші дані. Передавайте їх захищеним каналом.</p></div>
+    <div class="card"><h3>Решта на мені</h3><p>Перенесення, налаштування й тестування.</p></div>
+  </div>
+</section>
+
+<div class="final">
+  <h2>Готовий стартувати після узгодження деталей</h2>
+  <p>Пропоную саме такий підхід, бо бачу, куди все йде: бот на власному коді без залежності від платформи, готовий до роботи канал з першого дня і чіткий план просування замість хаотичних доробок.</p>
+</div>
+</main>
+
+<script>
+const stages=[["Доступи та аналіз бота",1,2],["Розробка бота",3,9],["Адмінпанель",6,11],["Канал: оформлення й пости",9,12],["Тестування та оптимізація",12,14],["Запуск і просування",15,15]];
+document.getElementById("gantt").innerHTML=stages.map(([n,a,b])=>`<div class="row"><div>${n}<small>${a===b?"день "+a:"дні "+a+"–"+b}</small></div><div class="track"><span style="left:${(a-1)/15*100}%;width:${(b-a+1)/15*100}%"></span></div></div>`).join("");
+
+const plans=[{once:450,month:14},{once:700,month:39}];
+const usd=n=>"$"+n.toLocaleString("en-US");
+function render(i){
+  const p=plans[i],year=p.once+p.month*12;
+  document.getElementById("once").textContent=usd(p.once);
+  document.getElementById("monthly").textContent=usd(p.month);
+  document.getElementById("year").textContent=usd(year);
+  document.getElementById("split").innerHTML=`<i style="width:${p.once/year*100}%;background:var(--accent)"></i><i style="flex:1;background:var(--alt)"></i>`;
+  document.querySelectorAll(".ai").forEach(e=>e.style.display=i?"":"none");
+  document.querySelectorAll("[data-ai]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.ai===i));
+
+  const x=m=>56+m*46,y=v=>260-v/1200*240;
+  let s="";
+  for(let v=0;v<=1200;v+=300)s+=`<line x1="56" x2="608" y1="${y(v)}" y2="${y(v)}" stroke="#262629"/><text x="46" y="${y(v)+4}" text-anchor="end">$${v}</text>`;
+  for(let m=0;m<=12;m+=2)s+=`<text x="${x(m)}" y="284" text-anchor="middle">${m?m+" міс":"старт"}</text>`;
+  [1-i,i].forEach(k=>{
+    const q=plans[k],c=k===i?"var(--accent)":"#66666d";
+    const pts=Array.from({length:13},(_,m)=>`${x(m)},${y(q.once+q.month*m)}`).join(" ");
+    s+=`<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="3"/><circle cx="${x(12)}" cy="${y(q.once+q.month*12)}" r="5" fill="${c}"/><text x="${x(12)}" y="${y(q.once+q.month*12)-12}" text-anchor="end" style="fill:var(--text)">${usd(q.once+q.month*12)}</text>`;
+  });
+  document.getElementById("chart").innerHTML=s;
+}
+document.querySelectorAll("[data-ai]").forEach(b=>b.onclick=()=>render(+b.dataset.ai));
+render(1);
+</script>
+</body>
+</html>
