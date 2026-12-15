@@ -85,7 +85,7 @@ tfoot td{font-weight:800;font-size:20px;border:0}
   </div>
   <div class="grid g4">
     <div class="card"><span class="big">$450</span><p>бот, адмінпанель і канал</p></div>
-    <div class="card"><span class="big">10–15</span><p>робочих днів на реалізацію</p></div>
+    <div class="card"><span class="big">10–12</span><p>робочих днів на реалізацію</p></div>
     <div class="card"><span class="big">$14</span><p>на місяць за супровід</p></div>
     <div class="card"><span class="big">+$250</span><p>AI-модуль, за бажанням</p></div>
   </div>
@@ -131,10 +131,10 @@ tfoot td{font-weight:800;font-size:20px;border:0}
 <section id="plan">
   <span class="num">04/</span>
   <h2>Етапи роботи</h2>
-  <p class="intro">Орієнтовний графік для максимального терміну в 15 робочих днів.</p>
+  <p class="intro">Починаємо з каналу — він готовий у перші 3 робочі дні. Загальний термін: 10–12 робочих днів.</p>
   <div class="card">
     <div class="gantt" id="gantt"></div>
-    <div class="row" style="margin-top:12px"><span></span><div class="axis"><span>День 1</span><span>5</span><span>10</span><span>15</span></div></div>
+    <div class="row" style="margin-top:12px"><span></span><div class="axis"><span>День 1</span><span>4</span><span>8</span><span>12</span></div></div>
   </div>
 </section>
 
@@ -190,8 +190,9 @@ tfoot td{font-weight:800;font-size:20px;border:0}
 </main>
 
 <script>
-const stages=[["Доступи та аналіз бота",1,2],["Розробка бота",3,9],["Адмінпанель",6,11],["Канал: оформлення й пости",9,12],["Тестування та оптимізація",12,14],["Запуск і просування",15,15]];
-document.getElementById("gantt").innerHTML=stages.map(([n,a,b])=>`<div class="row"><div>${n}<small>${a===b?"день "+a:"дні "+a+"–"+b}</small></div><div class="track"><span style="left:${(a-1)/15*100}%;width:${(b-a+1)/15*100}%"></span></div></div>`).join("");
+const days=12;
+const stages=[["Канал: оформлення й пости",1,3],["Доступи та аналіз бота",1,2],["Розробка бота",2,8],["Адмінпанель",5,9],["Тестування та оптимізація",9,11],["Запуск і просування",12,12]];
+document.getElementById("gantt").innerHTML=stages.map(([n,a,b])=>`<div class="row"><div>${n}<small>${a===b?"день "+a:"дні "+a+"–"+b}</small></div><div class="track"><span style="left:${(a-1)/days*100}%;width:${(b-a+1)/days*100}%"></span></div></div>`).join("");
 
 const plans=[{once:450,month:14},{once:700,month:39}];
 const usd=n=>"$"+n.toLocaleString("en-US");
