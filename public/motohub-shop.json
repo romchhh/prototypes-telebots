@@ -1,0 +1,683 @@
+[
+  {
+    "id": "helmet-full",
+    "name": "Шолом Full Face Carbon",
+    "section": "gear",
+    "category": "Шоломи",
+    "priceNum": 12900,
+    "price": "12 900 ₴",
+    "description": "Закритий шолом із вентиляцією і підготовкою під інтерком.",
+    "longDescription": "Закритий шолом із вентиляцією і підготовкою під інтерком. Товар можна додати в кошик і оформити замовлення на сайті.",
+    "material": "Шоломи",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-helmet.jpg",
+      "/motohub-assets/stock/cat-gear.jpg"
+    ],
+    "inStock": true,
+    "isNew": true,
+    "badge": "SALE",
+    "rating": 4.7,
+    "reviews": 8
+  },
+  {
+    "id": "helmet-mod",
+    "name": "Шолом Modular Tour",
+    "section": "gear",
+    "category": "Шоломи",
+    "priceNum": 9800,
+    "price": "9 800 ₴",
+    "description": "Модуляр для міста і траси, відкидна щелепа.",
+    "longDescription": "Модуляр для міста і траси, відкидна щелепа. Товар можна додати в кошик і оформити замовлення на сайті.",
+    "material": "Шоломи",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-helmet.jpg",
+      "/motohub-assets/stock/cat-gear.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.7,
+    "reviews": 9
+  },
+  {
+    "id": "jacket-leather",
+    "name": "Куртка Leather Sport",
+    "section": "gear",
+    "category": "Куртки",
+    "priceNum": 14600,
+    "price": "14 600 ₴",
+    "description": "Шкіряна куртка з захистом плечей і ліктів.",
+    "longDescription": "Шкіряна куртка з захистом плечей і ліктів. Товар можна додати в кошик і оформити замовлення на сайті.",
+    "material": "Куртки",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/cat-gear.jpg",
+      "/motohub-assets/stock/item-gloves.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.7,
+    "reviews": 10
+  },
+  {
+    "id": "jacket-textile",
+    "name": "Куртка Textile Tour",
+    "section": "gear",
+    "category": "Куртки",
+    "priceNum": 8900,
+    "price": "8 900 ₴",
+    "description": "Текстильна куртка з мембраною на міжсезоння.",
+    "longDescription": "Текстильна куртка з мембраною на міжсезоння. Товар можна додати в кошик і оформити замовлення на сайті.",
+    "material": "Куртки",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/cat-gear.jpg",
+      "/motohub-assets/stock/item-gloves.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.7,
+    "reviews": 11
+  },
+  {
+    "id": "gloves-summer",
+    "name": "Рукавиці Summer Sport",
+    "section": "gear",
+    "category": "Рукавиці",
+    "priceNum": 2400,
+    "price": "2 400 ₴",
+    "description": "Короткі рукавиці з захистом кісточок.",
+    "longDescription": "Короткі рукавиці з захистом кісточок. Товар можна додати в кошик і оформити замовлення на сайті.",
+    "material": "Рукавиці",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-gloves.jpg",
+      "/motohub-assets/stock/cat-gear.jpg"
+    ],
+    "inStock": true,
+    "isNew": true,
+    "badge": null,
+    "rating": 4.7,
+    "reviews": 12
+  },
+  {
+    "id": "gloves-winter",
+    "name": "Рукавиці Winter Tour",
+    "section": "gear",
+    "category": "Рукавиці",
+    "priceNum": 3100,
+    "price": "3 100 ₴",
+    "description": "Утеплені рукавиці для прохолодної погоди.",
+    "longDescription": "Утеплені рукавиці для прохолодної погоди. Товар можна додати в кошик і оформити замовлення на сайті.",
+    "material": "Рукавиці",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-gloves.jpg",
+      "/motohub-assets/stock/cat-gear.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": "SALE",
+    "rating": 4.7,
+    "reviews": 13
+  },
+  {
+    "id": "boots-sport",
+    "name": "Черевики Sport Track",
+    "section": "gear",
+    "category": "Взуття",
+    "priceNum": 7600,
+    "price": "7 600 ₴",
+    "description": "Жорстка фіксація гомілки для активної їзди.",
+    "longDescription": "Жорстка фіксація гомілки для активної їзди. Товар можна додати в кошик і оформити замовлення на сайті.",
+    "material": "Взуття",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/cat-gear.jpg",
+      "/motohub-assets/stock/item-helmet.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.7,
+    "reviews": 14
+  },
+  {
+    "id": "boots-tour",
+    "name": "Черевики Tour City",
+    "section": "gear",
+    "category": "Взуття",
+    "priceNum": 5400,
+    "price": "5 400 ₴",
+    "description": "Міські моточеревики на кожен день.",
+    "longDescription": "Міські моточеревики на кожен день. Товар можна додати в кошик і оформити замовлення на сайті.",
+    "material": "Взуття",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/cat-gear.jpg",
+      "/motohub-assets/stock/item-helmet.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.7,
+    "reviews": 15
+  },
+  {
+    "id": "pants-textile",
+    "name": "Штани Textile Guard",
+    "section": "gear",
+    "category": "Захист",
+    "priceNum": 6200,
+    "price": "6 200 ₴",
+    "description": "Штани з кевларовими вставками і захистом колін.",
+    "longDescription": "Штани з кевларовими вставками і захистом колін. Товар можна додати в кошик і оформити замовлення на сайті.",
+    "material": "Захист",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-gloves.jpg",
+      "/motohub-assets/stock/item-helmet.jpg"
+    ],
+    "inStock": true,
+    "isNew": true,
+    "badge": null,
+    "rating": 4.7,
+    "reviews": 16
+  },
+  {
+    "id": "back-protector",
+    "name": "Захист спини Level 2",
+    "section": "gear",
+    "category": "Захист",
+    "priceNum": 2800,
+    "price": "2 800 ₴",
+    "description": "Вставний захист спини для куртки.",
+    "longDescription": "Вставний захист спини для куртки. Товар можна додати в кошик і оформити замовлення на сайті.",
+    "material": "Захист",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-gloves.jpg",
+      "/motohub-assets/stock/item-helmet.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.7,
+    "reviews": 17
+  },
+  {
+    "id": "intercom",
+    "name": "Інтерком Duo Link",
+    "section": "gear",
+    "category": "Аксесуари",
+    "priceNum": 6900,
+    "price": "6 900 ₴",
+    "description": "Bluetooth-гарнітура для шолома, зв’язок у парі.",
+    "longDescription": "Bluetooth-гарнітура для шолома, зв’язок у парі. Товар можна додати в кошик і оформити замовлення на сайті.",
+    "material": "Аксесуари",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-gloves.jpg",
+      "/motohub-assets/stock/cat-gear.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": "SALE",
+    "rating": 4.7,
+    "reviews": 18
+  },
+  {
+    "id": "tank-bag",
+    "name": "Сумка на бак 12 л",
+    "section": "gear",
+    "category": "Аксесуари",
+    "priceNum": 3200,
+    "price": "3 200 ₴",
+    "description": "Магнітна сумка з прозорою кишенею для навігації.",
+    "longDescription": "Магнітна сумка з прозорою кишенею для навігації. Товар можна додати в кошик і оформити замовлення на сайті.",
+    "material": "Аксесуари",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-gloves.jpg",
+      "/motohub-assets/stock/cat-gear.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.7,
+    "reviews": 19
+  },
+  {
+    "id": "rear-bag",
+    "name": "Сумка задня 30 л",
+    "section": "gear",
+    "category": "Аксесуари",
+    "priceNum": 4100,
+    "price": "4 100 ₴",
+    "description": "М’яка сумка для багажника на вихідні.",
+    "longDescription": "М’яка сумка для багажника на вихідні. Товар можна додати в кошик і оформити замовлення на сайті.",
+    "material": "Аксесуари",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-gloves.jpg",
+      "/motohub-assets/stock/cat-gear.jpg"
+    ],
+    "inStock": true,
+    "isNew": true,
+    "badge": null,
+    "rating": 4.7,
+    "reviews": 20
+  },
+  {
+    "id": "phone-mount",
+    "name": "Тримач телефона Lock",
+    "section": "gear",
+    "category": "Аксесуари",
+    "priceNum": 1450,
+    "price": "1 450 ₴",
+    "description": "Антивібраційне кріплення на кермо.",
+    "longDescription": "Антивібраційне кріплення на кермо. Товар можна додати в кошик і оформити замовлення на сайті.",
+    "material": "Аксесуари",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-gloves.jpg",
+      "/motohub-assets/stock/cat-gear.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.7,
+    "reviews": 21
+  },
+  {
+    "id": "oil-10w40",
+    "name": "Моторна олива 10W-40 4 л",
+    "section": "oils",
+    "category": "Оливи",
+    "priceNum": 1680,
+    "price": "1 680 ₴",
+    "description": "Напівсинтетика для більшості дорожніх мотоциклів.",
+    "longDescription": "Напівсинтетика для більшості дорожніх мотоциклів. Позиція з магазину мастил і витратних матеріалів MOTOHUB.",
+    "material": "Оливи",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-oil.jpg",
+      "/motohub-assets/stock/cat-oils.jpg"
+    ],
+    "inStock": true,
+    "isNew": true,
+    "badge": "SALE",
+    "rating": 4.8,
+    "reviews": 11
+  },
+  {
+    "id": "oil-10w50",
+    "name": "Моторна олива 10W-50 4 л",
+    "section": "oils",
+    "category": "Оливи",
+    "priceNum": 2140,
+    "price": "2 140 ₴",
+    "description": "Синтетика для спортбайків і високих обертів.",
+    "longDescription": "Синтетика для спортбайків і високих обертів. Позиція з магазину мастил і витратних матеріалів MOTOHUB.",
+    "material": "Оливи",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-oil.jpg",
+      "/motohub-assets/stock/cat-oils.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.8,
+    "reviews": 12
+  },
+  {
+    "id": "oil-5w40",
+    "name": "Моторна олива 5W-40 4 л",
+    "section": "oils",
+    "category": "Оливи",
+    "priceNum": 1980,
+    "price": "1 980 ₴",
+    "description": "Синтетика для холодного старту і міста.",
+    "longDescription": "Синтетика для холодного старту і міста. Позиція з магазину мастил і витратних матеріалів MOTOHUB.",
+    "material": "Оливи",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-oil.jpg",
+      "/motohub-assets/stock/cat-oils.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.8,
+    "reviews": 13
+  },
+  {
+    "id": "chain-lube",
+    "name": "Мастило ланцюга Road 400 мл",
+    "section": "oils",
+    "category": "Мастила",
+    "priceNum": 420,
+    "price": "420 ₴",
+    "description": "Аерозоль для регулярного догляду за ланцюгом.",
+    "longDescription": "Аерозоль для регулярного догляду за ланцюгом. Позиція з магазину мастил і витратних матеріалів MOTOHUB.",
+    "material": "Мастила",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт",
+      "2 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/cat-oils.jpg",
+      "/motohub-assets/stock/item-oil.jpg"
+    ],
+    "inStock": true,
+    "isNew": true,
+    "badge": null,
+    "rating": 4.8,
+    "reviews": 14
+  },
+  {
+    "id": "chain-wax",
+    "name": "Віск ланцюга Dry 400 мл",
+    "section": "oils",
+    "category": "Мастила",
+    "priceNum": 480,
+    "price": "480 ₴",
+    "description": "Сухе мастило, менше збирає пил.",
+    "longDescription": "Сухе мастило, менше збирає пил. Позиція з магазину мастил і витратних матеріалів MOTOHUB.",
+    "material": "Мастила",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт",
+      "2 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/cat-oils.jpg",
+      "/motohub-assets/stock/item-oil.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.8,
+    "reviews": 15
+  },
+  {
+    "id": "brake-fluid",
+    "name": "Гальмівна рідина DOT 4 500 мл",
+    "section": "oils",
+    "category": "Рідини",
+    "priceNum": 310,
+    "price": "310 ₴",
+    "description": "Для гідравліки гальм і зчеплення.",
+    "longDescription": "Для гідравліки гальм і зчеплення. Позиція з магазину мастил і витратних матеріалів MOTOHUB.",
+    "material": "Рідини",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт",
+      "2 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/cat-oils.jpg",
+      "/motohub-assets/stock/item-oil.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.8,
+    "reviews": 16
+  },
+  {
+    "id": "coolant",
+    "name": "Антифриз Mot Cool 1 л",
+    "section": "oils",
+    "category": "Рідини",
+    "priceNum": 360,
+    "price": "360 ₴",
+    "description": "Готова суміш для системи охолодження.",
+    "longDescription": "Готова суміш для системи охолодження. Позиція з магазину мастил і витратних матеріалів MOTOHUB.",
+    "material": "Рідини",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт",
+      "2 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/cat-oils.jpg",
+      "/motohub-assets/stock/item-oil.jpg"
+    ],
+    "inStock": true,
+    "isNew": true,
+    "badge": "SALE",
+    "rating": 4.8,
+    "reviews": 17
+  },
+  {
+    "id": "fork-oil",
+    "name": "Вилочна олива 10W 1 л",
+    "section": "oils",
+    "category": "Рідини",
+    "priceNum": 540,
+    "price": "540 ₴",
+    "description": "Для обслуговування передньої вилки.",
+    "longDescription": "Для обслуговування передньої вилки. Позиція з магазину мастил і витратних матеріалів MOTOHUB.",
+    "material": "Рідини",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт",
+      "2 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/cat-oils.jpg",
+      "/motohub-assets/stock/item-oil.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.8,
+    "reviews": 18
+  },
+  {
+    "id": "oil-filter-kit",
+    "name": "Фільтр оливи + шайба",
+    "section": "oils",
+    "category": "Фільтри",
+    "priceNum": 340,
+    "price": "340 ₴",
+    "description": "Розхідник для планової заміни оливи.",
+    "longDescription": "Розхідник для планової заміни оливи. Позиція з магазину мастил і витратних матеріалів MOTOHUB.",
+    "material": "Фільтри",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт",
+      "2 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-oil.jpg",
+      "/motohub-assets/stock/cat-oils.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.8,
+    "reviews": 19
+  },
+  {
+    "id": "air-filter-kit",
+    "name": "Повітряний фільтр штатний",
+    "section": "oils",
+    "category": "Фільтри",
+    "priceNum": 890,
+    "price": "890 ₴",
+    "description": "Фільтр для ТО, підбір за моделлю.",
+    "longDescription": "Фільтр для ТО, підбір за моделлю. Позиція з магазину мастил і витратних матеріалів MOTOHUB.",
+    "material": "Фільтри",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-oil.jpg",
+      "/motohub-assets/stock/cat-oils.jpg"
+    ],
+    "inStock": true,
+    "isNew": true,
+    "badge": null,
+    "rating": 4.8,
+    "reviews": 20
+  },
+  {
+    "id": "spark-plugs",
+    "name": "Свічки запалювання, комплект",
+    "section": "oils",
+    "category": "Розхідники",
+    "priceNum": 760,
+    "price": "760 ₴",
+    "description": "Комплект свічок під конкретний мотор.",
+    "longDescription": "Комплект свічок під конкретний мотор. Позиція з магазину мастил і витратних матеріалів MOTOHUB.",
+    "material": "Розхідники",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт",
+      "2 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-oil.jpg",
+      "/motohub-assets/stock/cat-oils.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.8,
+    "reviews": 21
+  },
+  {
+    "id": "brake-pads-std",
+    "name": "Колодки Standard, передні",
+    "section": "oils",
+    "category": "Розхідники",
+    "priceNum": 1290,
+    "price": "1 290 ₴",
+    "description": "Штатний склад для щоденної їзди.",
+    "longDescription": "Штатний склад для щоденної їзди. Позиція з магазину мастил і витратних матеріалів MOTOHUB.",
+    "material": "Розхідники",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/item-oil.jpg",
+      "/motohub-assets/stock/cat-oils.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.8,
+    "reviews": 22
+  },
+  {
+    "id": "wd-cleaner",
+    "name": "Очисник ланцюга 500 мл",
+    "section": "oils",
+    "category": "Догляд",
+    "priceNum": 290,
+    "price": "290 ₴",
+    "description": "Змиває старе мастило перед новим нанесенням.",
+    "longDescription": "Змиває старе мастило перед новим нанесенням. Позиція з магазину мастил і витратних матеріалів MOTOHUB.",
+    "material": "Догляд",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт",
+      "2 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/cat-oils.jpg",
+      "/motohub-assets/stock/item-oil.jpg"
+    ],
+    "inStock": true,
+    "isNew": true,
+    "badge": "SALE",
+    "rating": 4.8,
+    "reviews": 23
+  },
+  {
+    "id": "polish",
+    "name": "Поліроль пластику 250 мл",
+    "section": "oils",
+    "category": "Догляд",
+    "priceNum": 260,
+    "price": "260 ₴",
+    "description": "Для обтічників і чорного пластику.",
+    "longDescription": "Для обтічників і чорного пластику. Позиція з магазину мастил і витратних матеріалів MOTOHUB.",
+    "material": "Догляд",
+    "volume": "1 шт",
+    "volumeOptions": [
+      "1 шт",
+      "2 шт"
+    ],
+    "images": [
+      "/motohub-assets/stock/cat-oils.jpg",
+      "/motohub-assets/stock/item-oil.jpg"
+    ],
+    "inStock": true,
+    "isNew": false,
+    "badge": null,
+    "rating": 4.8,
+    "reviews": 24
+  }
+]

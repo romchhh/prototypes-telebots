@@ -106,6 +106,13 @@ const PROTOTYPES = [
     tag: 'E-commerce',
   },
   {
+    slug: 'motohub',
+    href: '/motohub.html',
+    title: 'MOTOHUB',
+    desc: 'Мотосалон: каталог мотоциклів, екіпірування і мастила (UA)',
+    tag: 'E-commerce',
+  },
+  {
     slug: 'royal-academy',
     href: '/school.html',
     title: 'Royal Academy School',

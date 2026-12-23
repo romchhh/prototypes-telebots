@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOTOHUB: мотосалон, каталог і магазин</title>
+<meta name="description" content="MOTOHUB: мотосалон із каталогом мотоциклів, екіпіруванням і мастилами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,700&family=Onest:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0B0B0B;
+    --ink:#141210;
+    --white:#FFFFFF;
+    --accent:#F15A24;
+    --accent-deep:#C44516;
+    --accent-soft:#FFD0BE;
+    --accent-mist:#FFF3ED;
+    --on-dark:#F6F1ED;
+    --muted:#6F6762;
+    --line:#E7E0DA;
+    --surface:#FBF8F6;
+    --photo:#EFEAE6;
+    --danger:#B8483A;
+    --ok:#2C6A45;
+    --champagne:var(--accent);
+    --champagne-deep:var(--accent-deep);
+    --champagne-soft:var(--on-dark);
+    --champagne-mist:var(--accent-mist);
+    --font-sans:'Bricolage Grotesque','Onest','Helvetica Neue',sans-serif;
+    --font-display:'Bricolage Grotesque','Onest','Helvetica Neue',sans-serif;
+    --font-accent:'Fraunces','Playfair Display',Georgia,serif;
+    --font:var(--font-sans);
+    --radius-sm:12px;
+    --radius:18px;
+    --radius-lg:28px;
+    --radius-xl:36px;
+    --radius-pill:999px;
+    --ease:cubic-bezier(0.32,0.72,0,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-sans);
+    font-weight:400;
+    font-size:16px;
+    letter-spacing:0;
+    color:var(--ink);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  ul{list-style:none;}
+  button,input,textarea{font:inherit;color:inherit;}
+  button{cursor:pointer;border:none;background:none;}
+  .page{display:none;}
+  .page.active{display:block;}
+
+  .site-bar{
+    position:sticky;top:0;z-index:100;
+    background:#000;
+    color:var(--champagne-soft);
+    border-bottom:1px solid transparent;
+    transition:background .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease), color .45s var(--ease);
+  }
+  .site-bar.is-stuck{
+    background:#000;
+    box-shadow:none;
+    border-bottom-color:transparent;
+  }
+  body.home-on .site-bar{
+    position:fixed;left:0;right:0;top:0;
+    background:transparent;border-bottom-color:transparent;box-shadow:none;
+  }
+  body.home-on .site-bar.is-stuck{
+    background:#000;
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+    border-bottom-color:transparent;
+    box-shadow:none;
+  }
+  body.home-on .site-header{color:var(--champagne-soft);transition:color .4s var(--ease);}
+  body.home-on .site-bar.is-stuck .site-header,
+  .site-bar.is-stuck .site-header{color:var(--champagne-soft);}
+  body.home-on .site-bar.is-stuck .icon-btn:hover,
+  .site-bar.is-stuck .icon-btn:hover{background:rgba(241,90,36,.2);}
+
+  .site-header{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:16px;
+    padding:14px 32px;
+    max-width:1480px;
+    margin:0 auto;
+  }
+  .site-left,.site-icons{display:flex;align-items:center;gap:6px;}
+  .site-icons{justify-self:end;}
+  .site-logo{
+    justify-self:center;
+    display:flex;align-items:center;justify-content:center;
+    padding:6px 10px;border-radius:var(--radius-sm);
+  }
+  body:not(.home-on) .site-logo,
+  body.home-on .site-bar.is-stuck .site-logo{background:transparent;}
+  .hdr-logo-img{width:min(188px,42vw);height:auto;}
+  .icon-btn{
+    position:relative;
+    min-width:56px;min-height:56px;
+    display:inline-flex;align-items:center;justify-content:center;
+    color:inherit;border-radius:var(--radius-pill);
+    transition:background .22s var(--ease);
+  }
+  .icon-btn:hover{background:rgba(241,90,36,.16);}
+  .icon-btn svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:1.5;}
+  .icon-btn--wish.is-on svg,.wish.is-on svg{fill:currentColor;}
+  .icon-badge{
+    position:absolute;top:4px;right:4px;
+    min-width:17px;height:17px;padding:0 4px;
+    background:var(--accent);color:var(--black);
+    font-size:10px;font-weight:700;border-radius:var(--radius-pill);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .icon-badge[hidden]{display:none;}
+  @media (max-width:900px){
+    .site-header{padding:12px 16px;}
+    .hdr-logo-img{width:min(156px,46vw);}
+    .icon-btn{min-width:52px;min-height:52px;}
+    .icon-btn svg{width:30px;height:30px;}
+  }
+
+  .mobile-menu{
+    position:fixed;inset:0;z-index:120;
+    background:transparent;
+    opacity:0;pointer-events:none;
+    transition:opacity .28s var(--ease);
+  }
+  .mobile-menu.open{opacity:1;pointer-events:auto;}
+  .mobile-menu-panel{
+    position:absolute;top:0;left:0;
+    width:min(440px,94vw);height:100%;
+    background:var(--white);
+    color:var(--ink);
+    border-radius:0 var(--radius-xl) var(--radius-xl) 0;
+    transform:translateX(-100%);
+    transition:transform .34s var(--ease);
+    display:flex;flex-direction:column;
+  }
+  .mobile-menu.open .mobile-menu-panel{transform:none;}
+  .mobile-menu-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:26px 28px;border-bottom:1px solid var(--line);
+  }
+  .mobile-menu-head h2{
+    font-family:var(--font-display);font-size:1.7rem;font-weight:800;letter-spacing:-.02em;
+  }
+  .mobile-menu-head button{font-size:26px;width:44px;height:44px;border-radius:var(--radius-pill);}
+  .mobile-menu nav{flex:1;overflow:auto;padding:18px 28px;}
+  .mobile-menu nav a{
+    display:block;padding:16px 0;
+    font-size:16px;font-weight:600;letter-spacing:-.01em;
+    border-bottom:1px solid var(--line);
+    color:var(--ink);
+  }
+  .mobile-menu nav a:hover{color:var(--accent);}
+  .mobile-menu-foot{
+    margin-top:auto;padding:22px 28px 28px;
+    border-top:1px solid var(--line);
+    color:var(--muted);font-size:13px;
+  }
+  .mobile-menu-foot a{display:block;margin-top:8px;color:var(--ink);font-size:16px;font-weight:700;}
+  .mobile-menu-foot a:hover{color:var(--accent);}
+
+  .panel-backdrop{
+    position:fixed;inset:0;z-index:110;
+    background:rgba(11,11,11,.35);
+    opacity:0;pointer-events:none;
+    transition:opacity .28s var(--ease);
+  }
+  .panel-backdrop.open{opacity:1;pointer-events:auto;}
+  .side-panel{
+    position:fixed;top:0;right:0;z-index:115;
+    width:min(440px,94vw);height:100%;
+    background:var(--white);
+    border-radius:var(--radius-xl) 0 0 var(--radius-xl);
+    transform:translateX(100%);
+    transition:transform .34s var(--ease);
+    display:flex;flex-direction:column;
+  }
+  .side-panel.open{transform:none;}
+  .side-panel-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:26px 28px;border-bottom:1px solid var(--line);
+  }
+  .side-panel-head h2{font-family:var(--font-display);font-size:1.7rem;font-weight:800;letter-spacing:-.02em;}
+  .side-panel-head button{font-size:26px;width:44px;height:44px;border-radius:var(--radius-pill);}
+  .side-panel-body{flex:1;overflow:auto;padding:18px 28px;}
+  .side-panel-foot{padding:22px 28px 28px;border-top:1px solid var(--line);}
+  .panel-empty{color:var(--muted);padding:28px 0;text-align:center;font-size:15px;}
+  .panel-item{
+    display:grid;grid-template-columns:76px 1fr auto;
+    gap:16px;align-items:start;
+    padding:16px 0;border-bottom:1px solid var(--line);
+  }
+  .panel-item img{width:76px;height:76px;object-fit:cover;border-radius:var(--radius-sm);}
+  .panel-item-name{font-size:14px;font-weight:600;line-height:1.35;margin-bottom:4px;}
+  .panel-item-meta{font-size:13px;color:var(--muted);}
+  .panel-add{
+    margin-top:10px;font-size:12px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;
+    color:var(--champagne-deep);border-bottom:1px solid currentColor;
+  }
+  .panel-remove{font-size:22px;opacity:.45;padding:4px;border-radius:var(--radius-pill);}
+  .panel-total{display:flex;justify-content:space-between;font-weight:700;margin-bottom:16px;font-size:16px;}
+
+  .btn-brand{
+    width:100%;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:var(--white);
+    padding:15px 24px;
+    font-size:15px;font-weight:700;
+    letter-spacing:.01em;
+    border-radius:var(--radius-pill);
+    transition:background .25s var(--ease), transform .15s var(--ease);
+  }
+  .btn-brand:hover{background:var(--accent-deep);}
+  .btn-brand:active{transform:scale(.98);}
+  .btn-ghost{
+    width:100%;
+    display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid var(--ink);background:transparent;color:var(--ink);
+    padding:14px 24px;
+    font-size:15px;font-weight:700;
+    letter-spacing:.01em;
+    border-radius:var(--radius-pill);
+    transition:background .25s var(--ease), color .25s var(--ease);
+  }
+  .btn-ghost:hover{background:var(--ink);color:var(--white);}
+
+  .home-shell{background:var(--white);}
+  .home-hero-stage{
+    position:relative;
+    width:100%;
+    height:100vh;min-height:100dvh;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+    color:var(--white);background:var(--black);
+  }
+  .home-hero{
+    position:absolute;inset:0;z-index:0;
+    transform:scale(1.04);
+    animation:heroZoom 20s ease-out forwards;
+  }
+  .home-hero img{
+    width:100%;height:100%;
+    object-fit:cover;object-position:center 38%;
+  }
+  .home-hero::after{
+    content:"";
+    position:absolute;inset:0;
+    background:
+      linear-gradient(to top, rgba(0,0,0,.86) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.28) 100%),
+      linear-gradient(to right, rgba(0,0,0,.46) 0%, transparent 58%);
+    pointer-events:none;
+  }
+  @keyframes heroZoom{to{transform:scale(1);}}
+  @keyframes heroUp{
+    from{opacity:0;transform:translateY(28px);}
+    to{opacity:1;transform:none;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .home-hero{animation:none;transform:none;}
+    .home-copy,.home-bottom{animation:none;}
+  }
+  .home-content{
+    position:relative;z-index:5;
+    flex:1;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:0 48px 52px;
+  }
+  .home-copy{
+    margin-bottom:40px;
+    animation:heroUp .9s cubic-bezier(0.16,1,0.3,1) .15s both;
+  }
+  .home-title{
+    font-family:var(--font-display);
+    font-size:clamp(52px,8.5vw,108px);
+    font-weight:800;letter-spacing:-.035em;line-height:.96;
+    color:var(--white);
+  }
+  .home-title em{
+    font-family:var(--font-display);
+    font-style:normal;font-weight:800;
+    letter-spacing:-.035em;
+    color:var(--champagne);
+  }
+  .home-pillars{
+    margin-top:22px;
+    display:flex;flex-wrap:wrap;align-items:center;
+    font-family:var(--font-sans);
+    font-size:clamp(13px,1.4vw,15px);
+    font-weight:650;letter-spacing:.1em;text-transform:uppercase;
+    color:rgba(255,255,255,.9);
+  }
+  .home-pillars span + span::before{
+    content:"|";
+    margin:0 14px;
+    color:var(--champagne);
+    font-weight:500;
+  }
+  .home-bottom{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+    animation:heroUp .9s cubic-bezier(0.16,1,0.3,1) .35s both;
+  }
+  .home-contact{display:flex;flex-direction:column;gap:8px;}
+  .home-phone{
+    font-size:19px;font-weight:700;color:#fff;letter-spacing:.01em;
+  }
+  .home-address{font-size:14px;color:rgba(255,255,255,.68);line-height:1.6;}
+  .home-card{
+    display:flex;align-items:center;gap:20px;
+    background:rgba(255,255,255,.97);
+    color:var(--ink);
+    border-radius:var(--radius);
+    padding:18px 22px;
+    min-width:310px;
+    box-shadow:0 12px 44px rgba(5,11,20,.28);
+    transition:transform .22s cubic-bezier(0.16,1,0.3,1), box-shadow .22s;
+  }
+  .home-card:hover{transform:translateY(-5px);box-shadow:0 18px 56px rgba(5,11,20,.38);}
+  .home-card-text{flex:1;}
+  .home-card-label{
+    font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--champagne-deep);margin-bottom:6px;
+  }
+  .home-card-title{
+    font-size:22px;font-weight:800;color:var(--ink);
+    letter-spacing:-.02em;line-height:1.15;
+  }
+  .home-card-sub{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.5;}
+  .home-card-arrow{
+    width:48px;height:48px;border-radius:50%;
+    background:var(--accent);color:var(--white);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    transition:background .2s, transform .2s, color .2s;
+  }
+  .home-card-arrow svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+  .home-card:hover .home-card-arrow{background:var(--black);color:#fff;transform:rotate(45deg);}
+  @media (max-width:1100px){
+    .home-content{padding:0 24px 40px;}
+  }
+  @media (max-width:768px){
+    .home-hero-stage{height:100svh;max-height:100svh;min-height:unset;}
+    .home-hero img{object-position:center 52%;}
+    .home-content{
+      padding:72px 24px max(48px, calc(28px + env(safe-area-inset-bottom)));
+    }
+    .home-copy{
+      position:absolute;left:24px;right:24px;top:50%;
+      transform:translateY(-50%);
+      margin-bottom:0;pointer-events:none;
+      animation:none;
+    }
+    .home-title{font-size:clamp(40px,11.5vw,60px);line-height:.98;}
+    .home-pillars{margin-top:14px;font-size:12px;letter-spacing:.08em;}
+    .home-pillars span + span::before{margin:0 10px;}
+    .home-bottom{
+      position:relative;z-index:1;
+      flex-direction:column;align-items:stretch;gap:14px;width:100%;
+    }
+    .home-contact{gap:5px;}
+    .home-phone{font-size:17px;}
+    .home-address{font-size:14px;line-height:1.45;}
+    .home-card{min-width:unset;width:100%;padding:14px 16px;border-radius:18px;gap:14px;}
+    .home-card-label{margin-bottom:4px;}
+    .home-card-title{font-size:18px;}
+    .home-card-sub{margin-top:4px;font-size:11px;}
+    .home-card-arrow{width:42px;height:42px;}
+  }
+  @media (max-width:390px){
+    .home-content{padding:64px 24px max(44px, calc(24px + env(safe-area-inset-bottom)));}
+    .home-title{font-size:clamp(36px,11vw,50px);}
+    .home-bottom{gap:12px;}
+    .home-card{padding:12px 14px;}
+  }
+
+  .home-section{max-width:1480px;margin:0 auto;padding:56px 28px;}
+  @media (min-width:900px){.home-section{padding:72px 40px;}}
+  .section-head{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:16px;margin-bottom:28px;
+  }
+  .section-head h2{font-family:var(--font-display);font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:800;letter-spacing:-.035em;}
+  .section-link{
+    font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    border-bottom:1px solid var(--ink);
+  }
+  .section-link:hover{color:var(--accent);border-bottom-color:var(--accent);}
+  .cat-nav{display:flex;gap:10px;}
+  .cat-nav button{
+    width:48px;height:48px;border:1px solid var(--line);border-radius:var(--radius-pill);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .cat-nav button:hover{border-color:var(--accent);background:var(--accent-mist);color:var(--accent);}
+  .cat-nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;}
+  .cat-track{
+    display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;
+  }
+  .cat-track::-webkit-scrollbar{display:none;}
+  .cat-card{
+    position:relative;flex:0 0 min(78vw,320px);aspect-ratio:3/4.2;
+    scroll-snap-align:start;overflow:hidden;background:var(--black);color:#fff;
+    border-radius:var(--radius-lg);
+  }
+  @media (min-width:700px){.cat-card{flex-basis:min(32vw,300px);}}
+  .cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);}
+  .cat-card:hover img{transform:scale(1.04);}
+  .cat-card-shade{position:absolute;inset:0;background:linear-gradient(180deg, transparent 40%, rgba(11,11,11,.78) 100%);}
+  .cat-card-copy{position:absolute;left:22px;right:22px;bottom:22px;}
+  .cat-card-copy strong{
+    display:block;font-size:18px;font-weight:500;
+    letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;
+  }
+  .cat-card-copy span{
+    font-size:12px;letter-spacing:.08em;opacity:.85;
+    border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:1px;
+  }
+
+  .home-products-grid,.products,.pdp-related-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:22px 14px;
+  }
+  @media (min-width:700px){
+    .home-products-grid,.products,.pdp-related-grid{grid-template-columns:repeat(3,1fr);gap:32px 20px;}
+  }
+  @media (min-width:1100px){
+    .home-products-grid,.products,.pdp-related-grid{grid-template-columns:repeat(4,1fr);gap:36px 22px;}
+  }
+  .product{display:flex;flex-direction:column;height:100%;}
+  .product-link{display:flex;flex-direction:column;flex:1;color:inherit;}
+  .product-img{
+    position:relative;aspect-ratio:1;overflow:hidden;border-radius:var(--radius-lg);background:transparent;
+  }
+  .product-img img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .55s var(--ease);}
+  .product:hover .product-img img{transform:scale(1.03);}
+  .product-badges{position:absolute;top:14px;left:14px;z-index:2;display:flex;flex-direction:column;gap:6px;}
+  .badge{
+    font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    background:rgba(255,255,255,.88);padding:6px 10px;border-radius:var(--radius-pill);width:fit-content;
+  }
+  .badge--promo{color:var(--danger);}
+  .wish{
+    position:absolute;top:12px;right:12px;z-index:2;
+    width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;
+    color:var(--ink);background:rgba(255,255,255,.88);border-radius:var(--radius-pill);
+  }
+  .wish svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4;}
+  .product-info{padding:16px 4px 12px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .product-rating{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
+  .stars{color:var(--ink);letter-spacing:1px;font-size:11px;}
+  .product-name{font-size:14px;font-weight:400;line-height:1.4;}
+  .product-desc{
+    font-size:13px;color:var(--muted);line-height:1.55;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .product-meta{margin-top:auto;padding-top:6px;}
+  .product-price{font-size:15px;font-weight:700;}
+  .product-old{font-size:13px;color:var(--muted);text-decoration:line-through;margin-right:8px;}
+  .product-cart{
+    margin-top:12px;width:100%;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--accent);color:var(--white);padding:16px;
+    font-size:13px;font-weight:600;border-radius:var(--radius-pill);
+    transition:background .25s var(--ease), color .25s var(--ease), transform .15s var(--ease);
+  }
+  .product-cart:active{transform:scale(.98);}
+  .product-cart svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;}
+  .product-cart:hover{background:var(--accent-deep);color:var(--white);}
+
+  .cat-shell{max-width:1480px;margin:0 auto;padding:28px 20px 100px;}
+  @media (min-width:900px){.cat-shell{padding:36px 40px 120px;}}
+  .cat-toolbar{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;
+    gap:16px;margin-bottom:28px;
+  }
+  .cat-title{font-family:var(--font-display);font-size:clamp(1.5rem,2.5vw,1.75rem);font-weight:700;letter-spacing:-.02em;}
+  .cat-count{font-size:13px;color:var(--muted);margin-top:6px;}
+  .filter-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .filter-chip{
+    padding:12px 18px;border:1px solid var(--line);border-radius:var(--radius-pill);
+    font-size:13px;font-weight:500;color:var(--muted);
+  }
+  .filter-chip:hover,.filter-chip.is-active{
+    border-color:var(--accent);color:var(--ink);background:var(--accent-mist);
+  }
+
+  body.product-on{padding-bottom:84px;}
+  @media (min-width:960px){body.product-on{padding-bottom:0;}}
+  .pdp{padding-bottom:80px;}
+  .pdp-breadcrumb{
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+    font-size:15px;color:var(--muted);padding:14px 20px 10px;
+    max-width:1480px;margin:0 auto;
+  }
+  @media (min-width:960px){.pdp-breadcrumb{padding:18px 40px 12px;}}
+  .pdp-layout{max-width:1480px;margin:0 auto;display:grid;gap:0;align-items:start;}
+  @media (min-width:960px){.pdp-layout{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;padding:0 40px;}}
+  .pdp-media{background:transparent;}
+  @media (max-width:959px){.pdp-media{padding:0 0 8px;}}
+  .pdp-slider{
+    position:relative;
+    aspect-ratio:4/3;
+    background:var(--photo);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+  }
+  #page-product .pdp-slider{aspect-ratio:1/1;}
+  .pdp-slider img{
+    width:100%;height:100%;
+    object-fit:contain;
+    object-position:center center;
+    background:var(--photo);
+  }
+  @media (max-width:959px){
+    .pdp-slider{border-radius:0;}
+  }
+  .pdp-nav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:44px;height:44px;background:rgba(255,255,255,.92);
+    border-radius:var(--radius-pill);display:inline-flex;align-items:center;justify-content:center;
+  }
+  .pdp-nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;}
+  .pdp-nav--prev{left:12px;}
+  .pdp-nav--next{right:12px;}
+  .pdp-nav.is-hidden{display:none;}
+  .pdp-thumbs{
+    display:flex;gap:8px;padding:10px 0 0;
+    overflow-x:auto;align-items:stretch;
+  }
+  @media (max-width:959px){.pdp-thumbs{padding:10px 16px 0;}}
+  .pdp-thumb{
+    width:72px;height:54px;flex-shrink:0;
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);overflow:hidden;
+    background:var(--photo);padding:0;
+  }
+  #page-product .pdp-thumb{width:64px;height:64px;}
+  .pdp-thumb.is-active{border-color:var(--accent);}
+  .pdp-thumb img{width:100%;height:100%;object-fit:cover;object-position:center;}
+  .pdp-info{padding:28px 20px 40px;}
+  @media (min-width:960px){.pdp-info{padding:16px 0 40px;}}
+  .pdp-stock{font-size:16px;font-weight:600;color:var(--ok);margin-bottom:12px;}
+  .pdp-stock.is-out{color:var(--danger);}
+  .pdp-rating{display:flex;align-items:center;gap:8px;font-size:16px;margin-bottom:16px;}
+  .pdp-title{font-family:var(--font-display);font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;letter-spacing:-.03em;line-height:1.2;margin-bottom:16px;}
+  .pdp-subtitle{font-size:16px;color:var(--muted);line-height:1.6;max-width:46ch;margin-bottom:20px;}
+  .pdp-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;}
+  .pdp-pill{
+    display:inline-flex;align-items:center;padding:10px 16px;
+    background:var(--champagne-mist);border-radius:var(--radius-pill);
+    font-size:14px;font-weight:700;
+  }
+  .pdp-pill--promo{background:#F8E8E6;color:var(--danger);}
+  .pdp-price-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;}
+  .pdp-price{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800;}
+  .pdp-wishlist-link{font-size:15px;font-weight:700;color:var(--muted);width:fit-content;}
+  .pdp-wishlist-link:hover,.pdp-wishlist-link.is-on{color:var(--accent);border-bottom:1px solid var(--accent);}
+  .pdp-size-label{display:block;font-size:15px;font-weight:700;margin-bottom:14px;}
+  .pdp-sizes{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px;}
+  .pdp-size{
+    min-width:96px;padding:14px 20px;border:1px solid var(--line);
+    border-radius:var(--radius-pill);font-size:15px;font-weight:700;
+  }
+  .pdp-size.is-active,.pdp-size:hover{border-color:var(--accent);background:var(--accent-mist);}
+  .pdp-actions{display:grid;gap:14px;margin-bottom:24px;}
+  .pdp-ship{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--champagne-deep);margin-bottom:26px;}
+  .pdp-ship svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;}
+  .pdp-trust{
+    display:grid;grid-template-columns:1fr 1fr;
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:26px;
+  }
+  .pdp-trust div{padding:20px 18px;font-size:15px;line-height:1.5;border-bottom:1px solid var(--line);border-right:1px solid var(--line);}
+  .pdp-trust div:nth-child(2n){border-right:none;}
+  .pdp-trust div:nth-last-child(-n+2){border-bottom:none;}
+  .pdp-trust strong{display:block;font-size:14px;font-weight:700;margin-bottom:6px;}
+  .pdp-desc-block,.pdp-fabric{border-top:1px solid var(--line);padding:22px 0;}
+  .pdp-desc-block h2,.pdp-fabric h3{font-size:17px;font-weight:700;margin-bottom:14px;}
+  .pdp-desc,.pdp-fabric p{font-size:16px;line-height:1.7;color:var(--muted);}
+  .pdp-related{max-width:1480px;margin:0 auto;padding:40px 20px 0;}
+  @media (min-width:960px){.pdp-related{padding:56px 40px 0;}}
+  .pdp-related-title{font-family:var(--font-display);font-size:clamp(1.4rem,2.4vw,1.8rem);font-weight:800;letter-spacing:-.03em;margin-bottom:28px;}
+  .pdp-mobile-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    padding:14px 18px calc(14px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.94);border-top:1px solid var(--line);
+    backdrop-filter:blur(12px);
+  }
+  @media (min-width:960px){.pdp-mobile-bar{display:none;}}
+
+  .inner-shell{max-width:1480px;margin:0 auto;padding:36px 20px 100px;}
+  @media (min-width:900px){.inner-shell{padding:48px 40px 120px;}}
+  .inner-kicker{
+    font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--champagne-deep);margin-bottom:12px;
+  }
+  .inner-title{
+    font-family:var(--font-display);
+    font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:800;
+    letter-spacing:-.035em;line-height:1.08;margin-bottom:18px;
+  }
+  .inner-lead{max-width:62ch;font-size:clamp(16px,1.5vw,18px);line-height:1.7;color:var(--muted);margin-bottom:40px;}
+  .about-hero{display:grid;gap:28px;margin-bottom:56px;}
+  @media (min-width:960px){.about-hero{grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}}
+  .about-photo{border-radius:var(--radius-xl);overflow:hidden;min-height:280px;background:var(--black);}
+  .about-photo img{width:100%;height:100%;object-fit:cover;object-position:center;min-height:320px;}
+  .about-copy p{font-size:17px;line-height:1.75;color:var(--muted);margin-bottom:16px;}
+  .value-grid{display:grid;gap:16px;margin:48px 0;}
+  @media (min-width:800px){.value-grid{grid-template-columns:repeat(3,1fr);gap:20px;}}
+  .value-card{background:var(--champagne-mist);border-radius:var(--radius-lg);padding:28px 24px;}
+  .value-card h3{font-family:var(--font-display);font-size:1.4rem;font-weight:800;margin-bottom:10px;}
+  .value-card p{font-size:15px;line-height:1.65;color:var(--muted);}
+  .activity-list{display:grid;gap:14px;margin-top:28px;}
+  .activity-item{display:grid;gap:8px;padding:22px 0;border-bottom:1px solid var(--line);}
+  @media (min-width:800px){.activity-item{grid-template-columns:220px 1fr;gap:28px;align-items:start;}}
+  .activity-item h3{font-family:var(--font-display);font-size:1.2rem;font-weight:800;}
+  .activity-item p{font-size:16px;line-height:1.7;color:var(--muted);}
+
+  .contact-layout{display:grid;gap:28px;}
+  @media (min-width:960px){.contact-layout{grid-template-columns:.92fr 1.08fr;gap:40px;align-items:start;}}
+  .contact-card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius-xl);padding:28px 24px;
+  }
+  .contact-card h2{font-family:var(--font-display);font-size:1.6rem;font-weight:800;margin-bottom:18px;}
+  .contact-block{margin-bottom:22px;}
+  .contact-label{
+    display:block;font-size:12px;font-weight:800;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--champagne-deep);margin-bottom:8px;
+  }
+  .contact-block a,.contact-block p{font-size:17px;line-height:1.6;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .chip{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:12px 16px;border:1px solid var(--line);border-radius:var(--radius-pill);
+    font-size:13px;font-weight:700;background:var(--white);
+  }
+  .chip:hover{border-color:var(--accent);background:var(--accent-mist);}
+  .map-wrap{overflow:hidden;border-radius:var(--radius-xl);border:1px solid var(--line);min-height:420px;background:var(--champagne-mist);}
+  .map-wrap iframe{width:100%;height:100%;min-height:420px;border:0;display:block;}
+  .contact-form{margin-top:36px;display:grid;gap:14px;max-width:720px;}
+  .contact-form label{display:grid;gap:8px;font-size:13px;font-weight:700;}
+  .contact-form input,.contact-form textarea{
+    width:100%;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;background:var(--white);
+  }
+  .contact-form textarea{min-height:140px;resize:vertical;}
+  .form-ok{display:none;padding:14px 16px;border-radius:var(--radius);background:var(--champagne-mist);}
+  .form-ok.show{display:block;}
+
+  .order-section{
+    background:#fff;max-width:1480px;margin:0 auto;
+    padding:24px 28px 84px;overflow:visible;
+  }
+  @media (min-width:900px){.order-section{padding:24px 40px 84px;}}
+  .order-card{
+    width:100%;margin:0 auto;
+    background:var(--accent);border-radius:24px;
+    display:grid;grid-template-columns:minmax(280px,.88fr) minmax(0,1.12fr);
+    align-items:center;gap:8px 12px;min-height:320px;
+    padding:44px 0 36px 48px;position:relative;overflow:hidden;
+    box-shadow:0 20px 60px rgba(241,90,36,.28);
+  }
+  .order-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:20px;max-width:34rem;}
+  .order-copy h2{
+    font-family:var(--font-display);font-weight:800;
+    font-size:clamp(36px,4.5vw,56px);letter-spacing:-.03em;line-height:1.05;color:#fff;
+  }
+  .order-copy h2 em{font-style:normal;font-weight:800;color:#fff;}
+  .order-copy p{font-size:18px;line-height:1.65;color:rgba(255,255,255,.88);max-width:42ch;}
+  .order-cta{
+    align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+    margin-top:4px;padding:16px 28px;border-radius:50px;
+    background:#fff;color:var(--black);
+    font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    box-shadow:0 8px 28px rgba(11,11,11,.12);
+    transition:background .2s, transform .2s, box-shadow .2s;
+  }
+  .order-cta:hover{background:var(--champagne-mist);transform:translateY(-2px);box-shadow:0 12px 32px rgba(11,11,11,.16);}
+  .order-cta-icon{
+    width:30px;height:30px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:rgba(241,90,36,.14);color:var(--black);
+  }
+  .order-cta-icon svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+  .order-visual{
+    position:relative;z-index:0;width:100%;min-height:0;
+    display:flex;align-items:center;justify-content:flex-end;
+    pointer-events:none;
+  }
+  .order-car{
+    display:block;width:min(100%,300px);height:auto;
+    object-fit:contain;object-position:right center;
+    filter:drop-shadow(0 14px 22px rgba(11,11,11,.2));
+  }
+  @media (max-width:900px){
+    .order-card{grid-template-columns:minmax(0,1fr) auto;min-height:0;padding:32px 0 28px 24px;gap:8px;}
+    .order-copy{max-width:none;}
+    .order-copy h2{font-size:clamp(30px,8vw,42px);}
+    .order-visual{min-height:0;justify-content:flex-end;}
+    .order-car{width:min(42vw,240px);}
+  }
+  @media (max-width:768px){
+    .order-section{padding:12px 28px 72px;}
+    .order-card{padding:28px 0 20px 20px;}
+    .order-copy{gap:14px;}
+    .order-copy h2{font-size:clamp(28px,8vw,36px);}
+    .order-copy p{max-width:none;font-size:15px;}
+    .order-car{width:min(48vw,210px);}
+    .order-cta{width:auto;align-self:flex-start;}
+  }
+
+  .site-foot{
+    position:relative;isolation:isolate;overflow:hidden;
+    color:#fff;min-height:560px;
+    display:flex;flex-direction:column;justify-content:flex-end;
+  }
+  .site-foot-bg{position:absolute;inset:0;z-index:0;}
+  .site-foot-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
+  .site-foot-bg-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(90,90,90,.28) 0%, rgba(70,70,70,.55) 40%, rgba(20,20,20,.78) 100%);
+  }
+  .site-foot-bg-fade{
+    position:absolute;left:0;right:0;top:0;height:140px;pointer-events:none;
+    background:linear-gradient(180deg, #fff 0%, rgba(255,255,255,.55) 35%, transparent 100%);
+  }
+  .site-foot-content{
+    position:relative;z-index:1;
+    width:100%;max-width:1200px;margin:0 auto;
+    padding:72px 48px 28px;
+    display:flex;flex-direction:column;align-items:center;gap:48px;
+  }
+  .site-foot-logo{display:inline-flex;background:transparent;}
+  .site-foot-logo img{width:clamp(200px,32vw,380px);height:auto;}
+  .site-foot-grid{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:28px 32px;width:100%;max-width:960px;
+  }
+  .site-foot-item{display:flex;flex-direction:column;gap:6px;min-width:0;}
+  .site-foot-item h3{
+    margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(255,255,255,.72);
+  }
+  .site-foot-item p,.site-foot-item a{
+    margin:0;font-size:15px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.96);
+  }
+  .site-foot-item a:hover{color:var(--champagne);}
+  .site-foot-bottom{
+    width:100%;margin-top:4px;padding-top:18px;
+    border-top:1px solid rgba(255,255,255,.14);
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 20px;
+  }
+  .site-foot-bottom span,.site-foot-bottom a{font-size:13px;color:rgba(255,255,255,.88);}
+  .site-foot-bottom a:hover{color:#fff;}
+  @media (max-width:960px){
+    .site-foot-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px;}
+  }
+  @media (max-width:768px){
+    .site-foot{min-height:0;}
+    .site-foot-content{align-items:stretch;gap:28px;padding:48px 20px 20px;}
+    .site-foot-bg-fade{height:88px;}
+    .site-foot-logo{align-self:center;}
+    .site-foot-logo img{width:min(168px,48vw);}
+    .site-foot-grid{grid-template-columns:1fr 1fr;justify-items:center;gap:18px 20px;max-width:340px;margin-inline:auto;}
+    .site-foot-item{text-align:center;align-items:center;width:100%;}
+    .site-foot-bottom{flex-direction:column;align-items:center;text-align:center;}
+  }
+  .chat-fab{
+    position:fixed;right:22px;bottom:22px;z-index:40;
+    width:72px;height:72px;border-radius:var(--radius-pill);
+    background:var(--accent);color:var(--white);border:1px solid var(--accent);
+    box-shadow:0 12px 32px rgba(241,90,36,.28);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  body.product-on .chat-fab{bottom:100px;}
+  @media (min-width:960px){body.product-on .chat-fab{bottom:22px;}}
+  .chat-fab svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.6;}
+  .chat-fab:hover{background:var(--accent-deep);border-color:var(--accent-deep);}
+
+  .page.active{animation:pageIn .38s var(--ease);}
+  @keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.page.active{animation:none}}
+
+  .bike-extra{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;margin:-8px 0 28px;
+  }
+  @media (min-width:900px){
+    .bike-extra{grid-template-columns:repeat(4,minmax(0,1fr));}
+  }
+  .bike-extra select,
+  .filter-field select,.filter-field input,.sort-select{
+    width:100%;border:1px solid var(--line);border-radius:var(--radius-pill);
+    padding:12px 16px;background:#fff;color:var(--ink);
+  }
+  .bike-extra .bike-reset{
+    padding:12px 18px;border:1px solid var(--line);border-radius:var(--radius-pill);
+    font-size:13px;font-weight:500;color:var(--muted);
+  }
+  .bike-extra .bike-reset:hover{border-color:var(--accent);color:var(--ink);background:var(--accent-mist);}
+  .empty-state{grid-column:1/-1;padding:40px 12px;color:var(--muted);text-align:center;}
+  .badge--new{color:var(--ink);}
+  .spec-table{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:22px;}
+  .spec-table div{padding:14px 16px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-size:14px;}
+  .spec-table div:nth-child(2n){border-right:none;}
+  .spec-table strong{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:700;}
+  .checkout-grid{display:grid;gap:24px;}
+  @media (min-width:900px){.checkout-grid{grid-template-columns:1.1fr .9fr;}}
+  .checkout-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px;}
+
+</style>
+</head>
+<body class="home-on">
+
+<div class="site-bar" id="site-bar">
+  <header class="site-header">
+    <div class="site-left">
+      <button type="button" class="icon-btn" id="btn-menu" aria-label="Меню">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="btn-search" aria-label="Пошук">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16.5 16.5L21 21"/></svg>
+      </button>
+    </div>
+    <a href="#home" class="site-logo" data-nav="home" aria-label="MOTOHUB">
+      <img class="hdr-logo-img" src="/motohub-assets/logo.png" alt="MOTOHUB: їдь, досліджуй, живи">
+    </a>
+    <div class="site-icons">
+      <button type="button" class="icon-btn icon-btn--wish" id="btn-wish" aria-label="Вішлист">
+        <svg viewBox="0 0 24 24"><path d="M12 20.2l-1.45-1.32C5.4 14.36 2 11.28 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.78-3.4 6.86-8.55 11.38L12 20.2z"/></svg>
+        <span class="icon-badge" id="wish-count" hidden>0</span>
+      </button>
+      <button type="button" class="icon-btn" id="btn-cart" aria-label="Кошик">
+        <svg viewBox="0 0 24 24"><path d="M6 7h15l-1.4 8.2a2 2 0 01-2 1.8H9.2a2 2 0 01-2-1.7L5.2 4H3"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>
+        <span class="icon-badge" id="cart-count" hidden>0</span>
+      </button>
+    </div>
+  </header>
+</div>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-panel">
+    <div class="mobile-menu-head">
+      <h2>Меню</h2>
+      <button type="button" data-close-menu aria-label="Закрити">×</button>
+    </div>
+    <nav>
+      <a href="#home" data-nav="home" data-close-menu>Головна</a>
+      <a href="#bikes" data-nav="bikes" data-close-menu>Каталог мотоциклів</a>
+      <a href="#gear" data-nav="gear" data-close-menu>Екіпірування</a>
+      <a href="#oils" data-nav="oils" data-close-menu>Мастила</a>
+      <a href="#about" data-nav="about" data-close-menu>Про нас</a>
+      <a href="#contacts" data-nav="contacts" data-close-menu>Контакти</a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <div>Їдь. Досліджуй. Живи.</div>
+      <a href="tel:+380674125890">+38 (067) 412 58 90</a>
+    </div>
+  </div>
+</div>
+
+<div class="panel-backdrop" id="panel-backdrop"></div>
+<aside class="side-panel" id="cart-drawer" aria-label="Кошик">
+  <div class="side-panel-head">
+    <h2>Кошик</h2>
+    <button type="button" id="cart-close" aria-label="Закрити">×</button>
+  </div>
+  <div class="side-panel-body" id="cart-list"></div>
+  <div class="side-panel-foot">
+    <div class="panel-total"><span>Разом</span><span id="cart-subtotal">0 ₴</span></div>
+    <button type="button" class="btn-brand" id="cart-checkout">Оформити замовлення</button>
+  </div>
+</aside>
+<aside class="side-panel" id="wish-drawer" aria-label="Вішлист">
+  <div class="side-panel-head">
+    <h2>Вішлист</h2>
+    <button type="button" id="wish-close" aria-label="Закрити">×</button>
+  </div>
+  <div class="side-panel-body" id="wish-list"></div>
+</aside>
+
+<section class="page active" id="page-home" data-page="home">
+  <div class="home-shell">
+    <div class="home-hero-stage">
+      <div class="home-hero">
+        <picture>
+          <source media="(max-width:760px)" srcset="/motohub-assets/hero-mobile.jpg">
+          <img src="/motohub-assets/hero-desktop.jpg" alt="Kawasaki Ninja на заході сонця в горах">
+        </picture>
+      </div>
+      <div class="home-content">
+        <div class="home-copy">
+          <h1 class="home-title">Мотоцикли<br>в <em>салоні</em></h1>
+          <p class="home-pillars" aria-label="Напрямки">
+            <span>Каталог</span>
+            <span>Екіпірування</span>
+            <span>Мастила</span>
+          </p>
+        </div>
+        <div class="home-bottom">
+          <div class="home-contact">
+            <a class="home-phone" href="tel:+380674125890">+38 (067) 412 58 90</a>
+            <span class="home-address">вул. Спортивна, 14</span>
+          </div>
+          <a href="#bikes" class="home-card" data-nav="bikes">
+            <div class="home-card-text">
+              <p class="home-card-label">Мотосалон</p>
+              <p class="home-card-title">Каталог мотоциклів</p>
+              <p class="home-card-sub">Огляд у салоні<br>і консультація менеджера</p>
+            </div>
+            <div class="home-card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><path d="M2 14 L14 2 M6 2 H14 V10"/></svg>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <section class="home-section" aria-labelledby="cats-title">
+      <div class="section-head">
+        <h2 id="cats-title">Популярні категорії</h2>
+        <div class="cat-nav">
+          <button type="button" id="cat-prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
+          <button type="button" id="cat-next" aria-label="Далі"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="cat-track" id="cat-track">
+        <a class="cat-card" href="#bikes/Спорт" data-nav="bikes" data-filter="Спорт">
+          <img src="/motohub-assets/stock/cat-sport.jpg" alt="Спортивні мотоцикли">
+          <div class="cat-card-shade"></div>
+          <div class="cat-card-copy"><strong>Спорт</strong><span>До категорії</span></div>
+        </a>
+        <a class="cat-card" href="#bikes/Нейкед" data-nav="bikes" data-filter="Нейкед">
+          <img src="/motohub-assets/stock/cat-naked.jpg" alt="Нейкеди">
+          <div class="cat-card-shade"></div>
+          <div class="cat-card-copy"><strong>Нейкед</strong><span>До категорії</span></div>
+        </a>
+        <a class="cat-card" href="#bikes/Турист" data-nav="bikes" data-filter="Турист">
+          <img src="/motohub-assets/stock/cat-tour.jpg" alt="Туристичні мотоцикли">
+          <div class="cat-card-shade"></div>
+          <div class="cat-card-copy"><strong>Туризм</strong><span>До категорії</span></div>
+        </a>
+        <a class="cat-card" href="#gear" data-nav="gear" data-filter="all">
+          <img src="/motohub-assets/stock/cat-gear.jpg" alt="Екіпірування">
+          <div class="cat-card-shade"></div>
+          <div class="cat-card-copy"><strong>Екіпірування</strong><span>До категорії</span></div>
+        </a>
+        <a class="cat-card" href="#oils" data-nav="oils" data-filter="all">
+          <img src="/motohub-assets/stock/cat-oils.jpg" alt="Мастила">
+          <div class="cat-card-shade"></div>
+          <div class="cat-card-copy"><strong>Мастила</strong><span>До категорії</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="featured-bikes">
+      <div class="section-head">
+        <h2 id="featured-bikes">Мотоцикли в салоні</h2>
+        <a href="#bikes" data-nav="bikes" class="section-link">Увесь каталог</a>
+      </div>
+      <div class="home-products-grid" id="home-bikes-grid"></div>
+    </section>
+
+    <section class="order-section" id="pid-zamovlennya" aria-labelledby="order-title">
+      <div class="order-card">
+        <div class="order-copy">
+          <h2 id="order-title">Мотоцикли <em>під замовлення</em></h2>
+          <p>Якщо потрібного мотоцикла немає в салоні, ми знайдемо його на перевірених майданчиках США, Канади, Європи або Кореї відповідно до вашого бюджету та побажань.</p>
+          <a class="order-cta" href="#contacts" data-nav="contacts">
+            Підібрати мотоцикл
+            <span class="order-cta-icon" aria-hidden="true">
+              <svg viewBox="0 0 14 14"><path d="M2 12 L12 2 M5 2 H12 V9"/></svg>
+            </span>
+          </a>
+        </div>
+        <div class="order-visual">
+          <img class="order-car" src="/motohub-assets/kreona/order-car.png" alt="Авто під замовлення">
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="page" id="page-bikes" data-page="bikes">
+  <div class="cat-shell">
+    <div class="cat-toolbar">
+      <div>
+        <h1 class="cat-title">Каталог мотоциклів</h1>
+        <p class="cat-count" id="bike-count">Показано <strong>-</strong> мотоциклів</p>
+      </div>
+      <div class="filter-row" id="bike-type-filters"></div>
+    </div>
+    <div class="bike-extra">
+      <select id="f-brand" aria-label="Марка"><option value="all">Усі марки</option></select>
+      <select id="f-condition" aria-label="Стан">
+        <option value="all">Будь-який стан</option>
+        <option value="Новий">Новий</option>
+        <option value="З пробігом">З пробігом</option>
+      </select>
+      <select id="f-year" aria-label="Рік">
+        <option value="0">Будь-який рік</option>
+        <option value="2020">від 2020</option>
+        <option value="2022">від 2022</option>
+        <option value="2024">від 2024</option>
+      </select>
+      <select id="f-cc" aria-label="Об’єм">
+        <option value="0">Будь-який об’єм</option>
+        <option value="500">до 500 см³</option>
+        <option value="700">до 700 см³</option>
+        <option value="1000">до 1000 см³</option>
+        <option value="2000">до 2000 см³</option>
+      </select>
+      <select id="f-price" aria-label="Ціна">
+        <option value="0">Будь-яка ціна</option>
+        <option value="250000">до 250 000 ₴</option>
+        <option value="400000">до 400 000 ₴</option>
+        <option value="600000">до 600 000 ₴</option>
+        <option value="900000">до 900 000 ₴</option>
+      </select>
+      <select id="f-mileage" aria-label="Пробіг">
+        <option value="-1">Будь-який пробіг</option>
+        <option value="0">0 км, новий</option>
+        <option value="10000">до 10 000 км</option>
+        <option value="25000">до 25 000 км</option>
+        <option value="50000">до 50 000 км</option>
+      </select>
+      <select class="sort-select" id="bike-sort" aria-label="Сортування">
+        <option value="price-asc">Ціна: від дешевших</option>
+        <option value="price-desc">Ціна: від дорожчих</option>
+        <option value="year-desc">Рік: новіші</option>
+        <option value="mileage-asc">Пробіг: менший</option>
+        <option value="cc-desc">Об’єм: більший</option>
+        <option value="name">Назва: А-Я</option>
+      </select>
+      <button type="button" class="bike-reset" id="bike-reset">Скинути</button>
+    </div>
+    <div class="products" id="bikes-grid"></div>
+  </div>
+</section>
+
+<section class="page" id="page-bike" data-page="bike">
+  <div class="pdp">
+    <nav class="pdp-breadcrumb" aria-label="Навігація">
+      <a href="#home" data-nav="home">Головна</a>
+      <span aria-hidden="true">/</span>
+      <a href="#bikes" data-nav="bikes">Мотоцикли</a>
+      <span aria-hidden="true">/</span>
+      <span id="bike-crumb-name">Мотоцикл</span>
+    </nav>
+    <div class="pdp-layout">
+      <div class="pdp-media">
+        <div class="pdp-slider">
+          <img id="bike-main-img" src="" alt="">
+          <button class="pdp-nav pdp-nav--prev is-hidden" type="button" id="bike-prev-img" aria-label="Попереднє фото">
+            <svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button class="pdp-nav pdp-nav--next is-hidden" type="button" id="bike-next-btn" aria-label="Наступне фото">
+            <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="pdp-thumbs" id="bike-thumbs" hidden></div>
+      </div>
+      <div class="pdp-info">
+        <p class="pdp-stock" id="bike-stock">В салоні</p>
+        <h1 class="pdp-title" id="bike-title">Мотоцикл</h1>
+        <p class="pdp-subtitle" id="bike-subtitle"></p>
+        <div class="pdp-badges" id="bike-badges"></div>
+        <div class="pdp-price-row">
+          <div class="pdp-price" id="bike-price">0 ₴</div>
+        </div>
+        <div class="spec-table" id="bike-specs"></div>
+        <div class="pdp-actions">
+          <a class="btn-brand" href="#contacts" data-nav="contacts">Зв’язатися з нами</a>
+          <a class="btn-ghost" href="tel:+380674125890">Зателефонувати</a>
+        </div>
+        <p class="pdp-subtitle">Мотоцикл у каталозі салону. Онлайн-оплати немає: менеджер уточнить наявність, огляд і умови угоди.</p>
+        <div class="pdp-desc-block">
+          <h2>Опис</h2>
+          <p class="pdp-desc" id="bike-desc"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-gear" data-page="gear">
+  <div class="cat-shell">
+    <div class="cat-toolbar">
+      <div>
+        <h1 class="cat-title">Екіпірування та аксесуари</h1>
+        <p class="cat-count" id="gear-count">Показано <strong>-</strong> товарів</p>
+      </div>
+      <div class="filter-row" id="gear-filters"></div>
+    </div>
+    <div class="products" id="gear-grid"></div>
+  </div>
+</section>
+
+<section class="page" id="page-oils" data-page="oils">
+  <div class="cat-shell">
+    <div class="cat-toolbar">
+      <div>
+        <h1 class="cat-title">Мастила та витратні матеріали</h1>
+        <p class="cat-count" id="oils-count">Показано <strong>-</strong> товарів</p>
+      </div>
+      <div class="filter-row" id="oils-filters"></div>
+    </div>
+    <div class="products" id="oils-grid"></div>
+  </div>
+</section>
+
+<section class="page" id="page-product" data-page="product">
+  <div class="pdp">
+    <nav class="pdp-breadcrumb" aria-label="Навігація">
+      <a href="#home" data-nav="home">Головна</a>
+      <span aria-hidden="true">/</span>
+      <a href="#gear" data-nav="gear" id="pdp-crumb-cat">Магазин</a>
+      <span aria-hidden="true">/</span>
+      <span id="pdp-crumb-name">Товар</span>
+    </nav>
+    <div class="pdp-layout">
+      <div class="pdp-media">
+        <div class="pdp-slider">
+          <img id="pdp-main-img" src="" alt="">
+          <button class="pdp-nav pdp-nav--prev is-hidden" type="button" id="pdp-prev-img" aria-label="Попереднє фото">
+            <svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button class="pdp-nav pdp-nav--next is-hidden" type="button" id="pdp-next-btn" aria-label="Наступне фото">
+            <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="pdp-thumbs" id="pdp-thumbs" hidden></div>
+      </div>
+      <div class="pdp-info">
+        <p class="pdp-stock" id="pdp-stock">В наявності</p>
+        <div class="pdp-rating" id="pdp-rating"></div>
+        <h1 class="pdp-title" id="pdp-title">Товар</h1>
+        <p class="pdp-subtitle" id="pdp-subtitle"></p>
+        <div class="pdp-badges" id="pdp-badges"></div>
+        <div class="pdp-price-row">
+          <div class="pdp-price" id="pdp-price">0 ₴</div>
+          <button class="pdp-wishlist-link" type="button" id="pdp-wish" data-wish-id="">Додати у вішлист</button>
+        </div>
+        <span class="pdp-size-label">Варіант</span>
+        <div class="pdp-sizes" id="pdp-volumes"></div>
+        <div class="pdp-actions">
+          <button class="btn-brand" type="button" id="pdp-add-cart">До кошика</button>
+          <button class="btn-ghost" type="button" id="pdp-buy-now">Купити зараз</button>
+        </div>
+        <div class="pdp-desc-block">
+          <h2>Опис</h2>
+          <p class="pdp-desc" id="pdp-desc"></p>
+        </div>
+      </div>
+    </div>
+    <section class="pdp-related">
+      <h2 class="pdp-related-title">Вам також сподобається</h2>
+      <div class="pdp-related-grid" id="pdp-related-grid"></div>
+    </section>
+  </div>
+  <div class="pdp-mobile-bar">
+    <button class="btn-brand" type="button" id="pdp-add-cart-mobile">До кошика</button>
+  </div>
+</section>
+
+<section class="page" id="page-checkout" data-page="checkout">
+  <div class="inner-shell">
+    <p class="inner-kicker">Магазин</p>
+    <h1 class="inner-title">Оформлення замовлення</h1>
+    <p class="inner-lead">Оформлення доступне для екіпірування, аксесуарів, мастил і витратних матеріалів. Мотоцикли в кошик не додаються.</p>
+    <div class="checkout-grid">
+      <form class="contact-form" id="checkout-form" style="margin-top:0;">
+        <label>Ім’я
+          <input type="text" name="name" required>
+        </label>
+        <label>Телефон
+          <input type="tel" name="phone" required>
+        </label>
+        <label>Доставка
+          <input type="text" name="delivery" placeholder="Нова пошта або самовивіз" required>
+        </label>
+        <label>Коментар
+          <textarea name="comment"></textarea>
+        </label>
+        <button class="btn-brand" type="submit">Підтвердити замовлення</button>
+        <p class="form-ok" id="checkout-ok">Дякуємо. Це демо-оформлення прототипу: менеджер MOTOHUB зв’яжеться з вами.</p>
+      </form>
+      <div class="checkout-list">
+        <h2 class="inner-title" style="font-size:1.4rem;">Ваше замовлення</h2>
+        <div id="checkout-items"></div>
+        <div class="panel-total" style="margin-top:16px;"><span>Разом</span><span id="checkout-total">0 ₴</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-about" data-page="about">
+  <div class="inner-shell">
+    <p class="inner-kicker">Компанія</p>
+    <h1 class="inner-title">Про нас</h1>
+    <p class="inner-lead">MOTOHUB: мотосалон із каталогом мотоциклів і двома магазинами на сайті: екіпірування та мастила з витратними матеріалами.</p>
+    <div class="about-hero">
+      <div class="about-photo">
+        <img src="/motohub-assets/stock/cat-naked.jpg" alt="Мотоцикл у салоні MOTOHUB">
+      </div>
+      <div class="about-copy">
+        <p>Мотоцикли представлені як інформаційний каталог: фото, рік, пробіг, об’єм, ціна і опис. Покупець обирає позицію і зв’язується з салоном для огляду та угоди.</p>
+        <p>Екіпірування, аксесуари, мастила і розхідники можна додати в кошик і оформити замовлення безпосередньо на сайті.</p>
+        <p>Команда салону допомагає з підбором техніки, сумісністю товарів і сервісом після покупки.</p>
+      </div>
+    </div>
+    <div class="value-grid">
+      <article class="value-card">
+        <h3>Каталог мотоциклів</h3>
+        <p>Фільтри за маркою, типом, роком, ціною, об’ємом і пробігом. Без кнопки «Купити» і без онлайн-оплати.</p>
+      </article>
+      <article class="value-card">
+        <h3>Екіпірування</h3>
+        <p>Шоломи, куртки, рукавиці, взуття і аксесуари з повноцінною купівлею на сайті.</p>
+      </article>
+      <article class="value-card">
+        <h3>Мастила</h3>
+        <p>Оливи, мастила, рідини і витратні матеріали: каталог, кошик і оформлення замовлення.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-contacts" data-page="contacts">
+  <div class="inner-shell">
+    <p class="inner-kicker">Зв’язок</p>
+    <h1 class="inner-title">Контакти</h1>
+    <p class="inner-lead">Напишіть або зателефонуйте, якщо хочете оглянути мотоцикл, уточнити наявність або замовити товар із магазину.</p>
+    <div class="contact-layout">
+      <div class="contact-card">
+        <h2>Як нас знайти</h2>
+        <div class="contact-block">
+          <span class="contact-label">Адреса</span>
+          <p>вул. Спортивна, 14<br>Салон і видача, 2 поверх</p>
+        </div>
+        <div class="contact-block">
+          <span class="contact-label">Графік</span>
+          <p>Вт-Нд: 10:00-20:00<br>Понеділок: вихідний</p>
+        </div>
+        <div class="contact-block">
+          <span class="contact-label">Телефони</span>
+          <p><a href="tel:+380674125890">+38 (067) 412 58 90</a></p>
+          <p><a href="tel:+380507732146">+38 (050) 773 21 46</a></p>
+        </div>
+        <div class="contact-block">
+          <span class="contact-label">Пошта</span>
+          <p><a href="mailto:hello@motohub.example">hello@motohub.example</a></p>
+        </div>
+        <div class="contact-block">
+          <span class="contact-label">Месенджери</span>
+          <div class="chip-row">
+            <a class="chip" href="https://t.me/motohub_demo" target="_blank" rel="noopener">Telegram</a>
+            <a class="chip" href="viber://chat?number=%2B380674125890">Viber</a>
+            <a class="chip" href="https://wa.me/380674125890" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+        <div class="contact-block">
+          <span class="contact-label">Соціальні мережі</span>
+          <div class="chip-row">
+            <a class="chip" href="https://instagram.com/motohub.demo" target="_blank" rel="noopener">Instagram</a>
+            <a class="chip" href="https://facebook.com/motohub.demo" target="_blank" rel="noopener">Facebook</a>
+            <a class="chip" href="https://youtube.com/@motohub.demo" target="_blank" rel="noopener">YouTube</a>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe title="Карта MOTOHUB" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=%D0%B2%D1%83%D0%BB.%20%D0%A1%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%2C%2014&z=15&output=embed"></iframe>
+      </div>
+    </div>
+    <form class="contact-form" id="contact-form">
+      <h2 class="inner-title" style="font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:4px;">Написати нам</h2>
+      <label>Ім’я<input type="text" name="name" required></label>
+      <label>Телефон<input type="tel" name="phone" required></label>
+      <label>Повідомлення<textarea name="message" required></textarea></label>
+      <button class="btn-brand" type="submit">Надіслати</button>
+      <p class="form-ok" id="form-ok">Дякуємо. Це демо-форма прототипу: менеджер MOTOHUB зв’яжеться з вами після запуску сайту.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="site-foot-bg" aria-hidden="true">
+    <img src="/motohub-assets/kreona/footer-bg.png" alt="">
+    <div class="site-foot-bg-overlay"></div>
+    <div class="site-foot-bg-fade"></div>
+  </div>
+  <div class="site-foot-content">
+    <a href="#home" class="site-foot-logo" data-nav="home" aria-label="MOTOHUB">
+      <img src="/motohub-assets/logo.png" alt="MOTOHUB">
+    </a>
+    <div class="site-foot-grid">
+      <div class="site-foot-item">
+        <h3>Компанія</h3>
+        <p>MOTOHUB</p>
+      </div>
+      <div class="site-foot-item">
+        <h3>Адреса</h3>
+        <p>вул. Спортивна, 14</p>
+      </div>
+      <div class="site-foot-item">
+        <h3>Телефони</h3>
+        <a href="tel:+380674125890">+38 (067) 412 58 90</a>
+        <a href="tel:+380507732146">+38 (050) 773 21 46</a>
+      </div>
+      <div class="site-foot-item">
+        <h3>Email</h3>
+        <a href="mailto:hello@motohub.example">hello@motohub.example</a>
+      </div>
+      <div class="site-foot-item">
+        <h3>Графік</h3>
+        <p>Вт-Нд: 10:00-20:00</p>
+      </div>
+      <div class="site-foot-item">
+        <h3>Instagram</h3>
+        <a href="https://instagram.com/motohub.demo" target="_blank" rel="noopener">@motohub.demo</a>
+      </div>
+      <div class="site-foot-item">
+        <h3>Telegram</h3>
+        <a href="https://t.me/motohub_demo" target="_blank" rel="noopener">@motohub_demo</a>
+      </div>
+      <div class="site-foot-item">
+        <h3>Каталог</h3>
+        <a href="#bikes" data-nav="bikes">Мотоцикли</a>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <span>© 2026 MOTOHUB. Усі права захищені.</span>
+      <a href="#contacts" data-nav="contacts">Контакти салону</a>
+    </div>
+  </div>
+</footer>
+
+<button class="chat-fab" id="chat-fab" aria-label="Написати в Telegram" type="button">
+  <svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 012 2v8a2 2 0 01-2 2H9l-4 3v-3H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
+</button>
+
+<script src="/motohub-app.js"></script>
+</body>
+</html>

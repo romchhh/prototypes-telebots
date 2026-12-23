@@ -1,0 +1,257 @@
+[
+  {
+    "id": "ninja-zx6r",
+    "name": "Kawasaki Ninja ZX-6R",
+    "category": "Мотоцикли",
+    "badge": null,
+    "isNew": true,
+    "rating": 4.9,
+    "reviews": 18,
+    "volume": "2024",
+    "volumeOptions": ["2024", "2025"],
+    "price": "489 000 ₴",
+    "priceNum": 489000,
+    "description": "Спортбайк 636 см³ для траси і динамічної їзди містом.",
+    "longDescription": "Kawasaki Ninja ZX-6R з рядним чотирициліндровим мотором, гострою керованістю і посадкою для активної їзди. У MOTOHUB допомагаємо з підбором комплектації, передпродажною підготовкою і сервісом після покупки.",
+    "material": "636 см³, рядна четвірка, ABS, трекшн-контроль",
+    "images": [
+      "/motohub-assets/products/ninja-zx6r.jpg",
+      "/motohub-assets/hero-desktop.jpg"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "ninja-650",
+    "name": "Kawasaki Ninja 650",
+    "category": "Мотоцикли",
+    "badge": "SALE",
+    "isNew": false,
+    "rating": 4.8,
+    "reviews": 24,
+    "volume": "2024",
+    "volumeOptions": ["2023", "2024"],
+    "oldPrice": "329 000 ₴",
+    "price": "299 000 ₴",
+    "priceNum": 299000,
+    "description": "Універсальний спорт-турер для міста, траси і першого серйозного мотоцикла.",
+    "longDescription": "Ninja 650 дає рівну тягу, зручну посадку і зрозумілу керованість. Підходить тим, хто переходить з легшого класу і хоче один мотоцикл на щодень і на вихідні.",
+    "material": "649 см³, паралельна двійка, ABS",
+    "images": [
+      "/motohub-assets/products/ninja-650.jpg",
+      "/motohub-assets/hero-mobile.jpg"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "yamaha-r7",
+    "name": "Yamaha YZF-R7",
+    "category": "Мотоцикли",
+    "badge": null,
+    "isNew": true,
+    "rating": 4.7,
+    "reviews": 11,
+    "volume": "2024",
+    "volumeOptions": ["2024"],
+    "price": "412 000 ₴",
+    "priceNum": 412000,
+    "description": "Легкий спортбайк на платформі MT-07 з гострим шасі.",
+    "longDescription": "YZF-R7 поєднує тяговитий двоциліндровий мотор і компактне шасі. Добре сідає і на трек-день, і на активну дорогу.",
+    "material": "689 см³, CP2, ABS, швидкознімне скло",
+    "images": [
+      "/motohub-assets/products/r7.jpg",
+      "/motohub-assets/products/ninja-zx6r.jpg"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "honda-cbr650r",
+    "name": "Honda CBR650R",
+    "category": "Мотоцикли",
+    "badge": null,
+    "isNew": false,
+    "rating": 4.8,
+    "reviews": 16,
+    "volume": "2024",
+    "volumeOptions": ["2023", "2024"],
+    "price": "398 000 ₴",
+    "priceNum": 398000,
+    "description": "Чотирициліндровий спортбайк із комфортнішою посадкою на кожен день.",
+    "longDescription": "CBR650R тримає баланс між спортивним характером і щоденною зручністю. Рівна робота мотора і передбачувана поведінка в місті.",
+    "material": "649 см³, рядна четвірка, ABS",
+    "images": [
+      "/motohub-assets/products/cbr650r.jpg",
+      "/motohub-assets/hero-mobile.jpg"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "suzuki-gsx8r",
+    "name": "Suzuki GSX-8R",
+    "category": "Мотоцикли",
+    "badge": null,
+    "isNew": true,
+    "rating": 4.6,
+    "reviews": 9,
+    "volume": "2025",
+    "volumeOptions": ["2025"],
+    "price": "376 000 ₴",
+    "priceNum": 376000,
+    "description": "Сучасний спортбайк із тягою з низів і зібраним шасі.",
+    "longDescription": "GSX-8R розрахований на тих, хто хоче спортивний силует без крайньої трекової посадки. Мотор тягне з низів, електроніка допомагає тримати темп.",
+    "material": "776 см³, паралельна двійка, ABS, режими їзди",
+    "images": [
+      "/motohub-assets/products/gsx8r.jpg",
+      "/motohub-assets/hero-desktop.jpg"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "ktm-390-duke",
+    "name": "KTM 390 Duke",
+    "category": "Мотоцикли",
+    "badge": "SALE",
+    "isNew": false,
+    "rating": 4.5,
+    "reviews": 21,
+    "volume": "2024",
+    "volumeOptions": ["2023", "2024"],
+    "oldPrice": "219 000 ₴",
+    "price": "199 000 ₴",
+    "priceNum": 199000,
+    "description": "Легкий нейкед для міста і першого сезону на дорозі.",
+    "longDescription": "390 Duke маневрений, легкий і зрозумілий у трафіку. Хороший варіант для щоденних поїздок і навчання на реальній дорозі.",
+    "material": "399 см³, один циліндр, ABS",
+    "images": [
+      "/motohub-assets/products/duke390.jpg",
+      "/motohub-assets/products/ninja-650.jpg"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "brake-pads",
+    "name": "Гальмівні колодки Sport",
+    "category": "Запчастини",
+    "badge": null,
+    "isNew": false,
+    "rating": 4.8,
+    "reviews": 32,
+    "volume": "Передні",
+    "volumeOptions": ["Передні", "Задні", "Комплект"],
+    "price": "1 890 ₴",
+    "priceNum": 1890,
+    "description": "Колодки зі стабільним хватом на сухій і вологій дорозі.",
+    "longDescription": "Комплект для спортбайків і нейкедів. Тримають температуру в місті й на активній трасі, без різкого схоплювання на холодному диску.",
+    "material": "Спечений склад, сумісність уточнюємо за моделлю",
+    "images": [
+      "/motohub-assets/products/pads.jpg",
+      "/motohub-assets/products/ninja-zx6r.jpg"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "chain-kit",
+    "name": "Ланцюг і зірки DID",
+    "category": "Запчастини",
+    "badge": null,
+    "isNew": true,
+    "rating": 4.7,
+    "reviews": 14,
+    "volume": "525",
+    "volumeOptions": ["520", "525"],
+    "price": "4 650 ₴",
+    "priceNum": 4650,
+    "description": "Комплект приводу для заміни ланцюга разом із зірками.",
+    "longDescription": "Ланцюг і зірки одним комплектом, щоб не ставити новий ланцюг на зношені зуби. Підбираємо крок і кількість зубів під ваш мотоцикл.",
+    "material": "Сальниковий ланцюг, сталеві зірки",
+    "images": [
+      "/motohub-assets/products/chain.jpg",
+      "/motohub-assets/products/pads.jpg"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "air-filter",
+    "name": "Повітряний фільтр High Flow",
+    "category": "Запчастини",
+    "badge": null,
+    "isNew": false,
+    "rating": 4.6,
+    "reviews": 19,
+    "volume": "Стандарт",
+    "volumeOptions": ["Стандарт", "High Flow"],
+    "price": "1 240 ₴",
+    "priceNum": 1240,
+    "description": "Фільтр для планового ТО і трохи вільнішого впуску.",
+    "longDescription": "Ставиться замість штатного. Тримає пил у місті і не душить мотор на трасі. Перед відправкою звіряємо посадку з моделлю.",
+    "material": "Бавовняний або паперовий елемент, багаторазова рамка",
+    "images": [
+      "/motohub-assets/products/air-filter.jpg",
+      "/motohub-assets/products/ninja-zx6r.jpg"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "oil-filter",
+    "name": "Масляний фільтр OEM",
+    "category": "Запчастини",
+    "badge": "SALE",
+    "isNew": false,
+    "rating": 4.9,
+    "reviews": 41,
+    "volume": "1 шт",
+    "volumeOptions": ["1 шт", "2 шт"],
+    "oldPrice": "420 ₴",
+    "price": "340 ₴",
+    "priceNum": 340,
+    "description": "Фільтр для заміни масла на плановому обслуговуванні.",
+    "longDescription": "Оригінальний або повний аналог під конкретну модель. У комплекті ущільнення, якщо воно передбачене конструкцією.",
+    "material": "Фільтрувальний елемент OEM-класу",
+    "images": [
+      "/motohub-assets/products/oil-filter.jpg",
+      "/motohub-assets/products/air-filter.jpg"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "slip-on",
+    "name": "Вихлоп Slip-on",
+    "category": "Запчастини",
+    "badge": null,
+    "isNew": true,
+    "rating": 4.7,
+    "reviews": 13,
+    "volume": "Титан",
+    "volumeOptions": ["Сталь", "Титан"],
+    "price": "18 900 ₴",
+    "priceNum": 18900,
+    "description": "Банка slip-on зі спокійнішим або гострішим звуком на вибір.",
+    "longDescription": "Зменшує вагу хвоста і змінює характер звуку без повної заміни випуску. Перед встановленням перевіряємо кріплення і дорожній просвіт.",
+    "material": "Нержавіюча сталь або титан, знімна заглушка",
+    "images": [
+      "/motohub-assets/products/exhaust.jpg",
+      "/motohub-assets/hero-desktop.jpg"
+    ],
+    "inStock": true
+  },
+  {
+    "id": "sport-tire",
+    "name": "Шина Sport 120/70 ZR17",
+    "category": "Запчастини",
+    "badge": null,
+    "isNew": false,
+    "rating": 4.8,
+    "reviews": 27,
+    "volume": "Передня",
+    "volumeOptions": ["Передня", "Задня"],
+    "price": "6 480 ₴",
+    "priceNum": 6480,
+    "description": "Спортивна шина для сухого асфальту і швидкого прогріву.",
+    "longDescription": "Тримає траєкторію на трасі і лишається передбачуваною в місті після прогріву. Підкажемо тиск і пару до заднього розміру.",
+    "material": "Спортивний склад, ZR, безкамерна",
+    "images": [
+      "/motohub-assets/products/tire.jpg",
+      "/motohub-assets/products/pads.jpg"
+    ],
+    "inStock": true
+  }
+]
