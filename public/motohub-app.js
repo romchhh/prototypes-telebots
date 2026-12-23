@@ -6,6 +6,7 @@
   const mobileMenu = document.getElementById('mobile-menu');
   const cartDrawer = document.getElementById('cart-drawer');
   const wishDrawer = document.getElementById('wish-drawer');
+  const bikeFilterPanel = document.getElementById('bike-filter-panel');
 
   let cart = [];
   let wishlist = [];
@@ -17,7 +18,10 @@
   let gearFilter = 'all';
   let oilsFilter = 'all';
   let bikeTypeFilter = 'all';
+  let homeTypeFilter = 'all';
   let stuckState = false;
+  let panelSource = 'catalog';
+  let catalogApplied = defaultCatalogFilters();
 
   try {
     const saved = JSON.parse(localStorage.getItem('mh-cart') || '[]');
@@ -68,23 +72,28 @@
   }
 
   function bikeCardMarkup(b) {
-    const badges = [];
-    if (b.condition === 'Новий') badges.push('<span class="badge badge--new">NEW</span>');
-    const desc = b.description || `${b.year} · ${b.cc} см³ · ${mileageLabel(b.mileage)} · ${b.condition}`;
+    const inStock = b.inStock !== false;
+    const badge = inStock
+      ? '<span class="badge badge--ok">В наявності</span>'
+      : '<span class="badge badge--order">Під замовлення</span>';
     return `
-    <article class="product">
+    <article class="product product--bike">
       <a href="#bike/${escapeHtml(b.id)}" class="product-link" data-nav="bike" data-bike="${escapeHtml(b.id)}">
         <div class="product-img">
-          ${badges.length ? `<div class="product-badges">${badges.join('')}</div>` : ''}
+          <div class="product-badges">${badge}</div>
           <img src="${escapeHtml(b.images[0])}" alt="${escapeHtml(b.name)}" loading="lazy">
+          <span class="product-price-pill">${escapeHtml(b.price)}</span>
         </div>
         <div class="product-info">
           <div class="product-name">${escapeHtml(b.name)}</div>
-          <p class="product-desc">${escapeHtml(desc)}</p>
-          <div class="product-meta"><div class="product-price">${escapeHtml(b.price)}</div></div>
+          <div class="product-sub">${escapeHtml(b.brand)} · ${escapeHtml(b.type)} · ${escapeHtml(b.condition)}</div>
+          <dl class="product-facts">
+            <div><dt>Рік</dt><dd>${escapeHtml(String(b.year))}</dd></div>
+            <div><dt>Об’єм</dt><dd>${escapeHtml(String(b.cc))} см³</dd></div>
+            <div><dt>Пробіг</dt><dd>${escapeHtml(mileageLabel(b.mileage))}</dd></div>
+          </dl>
         </div>
       </a>
-      <a class="product-cart" href="#bike/${escapeHtml(b.id)}" data-nav="bike" data-bike="${escapeHtml(b.id)}">Детальніше</a>
     </article>`;
   }
 
@@ -99,12 +108,12 @@
           ${badges.length ? `<div class="product-badges">${badges.join('')}</div>` : ''}
           <img src="${escapeHtml(p.images[0])}" alt="${escapeHtml(p.name)}" loading="lazy">
           <button class="wish" type="button" data-wish-id="${escapeHtml(p.id)}" aria-label="У вішлист"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2l-1.45-1.32C5.4 14.36 2 11.28 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.78-3.4 6.86-8.55 11.38L12 20.2z"/></svg></button>
+          <span class="product-price-pill">${escapeHtml(p.price)}</span>
         </div>
         <div class="product-info">
-          <div class="product-rating">${starsMarkup(p.rating)} <span>(${escapeHtml(String(p.reviews || 0))})</span></div>
           <div class="product-name">${escapeHtml(p.name)}</div>
           <p class="product-desc">${escapeHtml(p.description)}</p>
-          <div class="product-meta"><div class="product-price">${escapeHtml(p.price)}</div></div>
+          <div class="product-rating">${starsMarkup(p.rating)} <span>(${escapeHtml(String(p.reviews || 0))})</span></div>
         </div>
       </a>
       <button class="product-cart" type="button" data-add-cart="${escapeHtml(p.id)}">
@@ -184,6 +193,72 @@
     });
   }
 
+  function bikeCountLabel(n) {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return 'мотоцикл';
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'мотоцикли';
+    return 'мотоциклів';
+  }
+
+  function defaultCatalogFilters() {
+    return {
+      brand: 'all',
+      condition: 'all',
+      year: 0,
+      cc: 0,
+      priceMin: 0,
+      priceMax: 0,
+      mileage: -1,
+      sort: 'price-asc',
+    };
+  }
+
+  function numPrice(value) {
+    const n = Number(String(value || '').replace(/\D/g, ''));
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function formatPriceField(el) {
+    if (!el) return;
+    const n = numPrice(el.value);
+    el.value = n ? n.toLocaleString('uk-UA') : '';
+  }
+
+  function fieldValue(id, fallback) {
+    const el = document.getElementById(id);
+    return el ? el.value : fallback;
+  }
+
+  function setField(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.value = value;
+  }
+
+  function readCatalogForm() {
+    return {
+      brand: fieldValue('f-brand', 'all'),
+      condition: fieldValue('f-condition', 'all'),
+      year: Number(fieldValue('f-year', 0) || 0),
+      cc: Number(fieldValue('f-cc', 0) || 0),
+      priceMin: numPrice(fieldValue('f-price-min', '')),
+      priceMax: numPrice(fieldValue('f-price-max', '')),
+      mileage: Number(fieldValue('f-mileage', -1)),
+      sort: fieldValue('bike-sort', 'price-asc'),
+    };
+  }
+
+  function writeCatalogForm(f) {
+    setField('f-brand', f.brand);
+    setField('f-condition', f.condition);
+    setField('f-year', String(f.year));
+    setField('f-cc', String(f.cc));
+    setField('f-price-min', f.priceMin ? f.priceMin.toLocaleString('uk-UA') : '');
+    setField('f-price-max', f.priceMax ? f.priceMax.toLocaleString('uk-UA') : '');
+    setField('f-mileage', String(f.mileage));
+    setField('bike-sort', f.sort || 'price-asc');
+  }
+
   function fillSelect(id, values) {
     const el = document.getElementById(id);
     if (!el) return;
@@ -202,14 +277,8 @@
 
   function bikeFilters() {
     return {
-      brand: document.getElementById('f-brand')?.value || 'all',
+      ...catalogApplied,
       type: bikeTypeFilter || 'all',
-      condition: document.getElementById('f-condition')?.value || 'all',
-      year: Number(document.getElementById('f-year')?.value || 0),
-      cc: Number(document.getElementById('f-cc')?.value || 0),
-      price: Number(document.getElementById('f-price')?.value || 0),
-      mileage: Number(document.getElementById('f-mileage')?.value || -1),
-      sort: document.getElementById('bike-sort')?.value || 'price-asc',
     };
   }
 
@@ -221,7 +290,8 @@
       if (f.condition !== 'all' && b.condition !== f.condition) return false;
       if (f.year && b.year < f.year) return false;
       if (f.cc && b.cc > f.cc) return false;
-      if (f.price && b.priceNum > f.price) return false;
+      if (f.priceMin && b.priceNum < f.priceMin) return false;
+      if (f.priceMax && b.priceNum > f.priceMax) return false;
       if (f.mileage === 0 && b.mileage !== 0) return false;
       if (f.mileage > 0 && b.mileage > f.mileage) return false;
       return true;
@@ -237,6 +307,24 @@
     return list;
   }
 
+  function updateCatalogStats(list) {
+    const count = document.getElementById('cat-stat-count');
+    const neu = document.getElementById('cat-stat-new');
+    const brands = document.getElementById('cat-stat-brands');
+    if (count) count.textContent = String(list.length);
+    if (neu) neu.textContent = String(list.filter((b) => b.condition === 'Новий').length);
+    if (brands) brands.textContent = String(new Set(list.map((b) => b.brand)).size);
+  }
+
+  function renderHomeStats() {
+    const bikes = document.getElementById('home-stat-bikes');
+    const brands = document.getElementById('home-stat-brands');
+    const types = document.getElementById('home-stat-types');
+    if (bikes) bikes.textContent = String(BIKES.length);
+    if (brands) brands.textContent = String(new Set(BIKES.map((b) => b.brand)).size);
+    if (types) types.textContent = String(new Set(BIKES.map((b) => b.type)).size);
+  }
+
   function renderBikes() {
     const grid = document.getElementById('bikes-grid');
     if (!grid) return;
@@ -246,25 +334,84 @@
       : '<p class="empty-state">За цими фільтрами мотоциклів немає. Спробуйте скинути параметри.</p>';
     bindBikeCards(grid);
     const c1 = document.getElementById('bike-count');
-    if (c1) c1.innerHTML = `Показано <strong>${list.length}</strong> мотоциклів`;
+    if (c1) c1.innerHTML = `Показано <strong>${list.length}</strong> ${bikeCountLabel(list.length)}`;
+    updateCatalogStats(list);
     document.querySelectorAll('#bike-type-filters [data-bike-type]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.bikeType === bikeTypeFilter);
+      const on = btn.dataset.bikeType === bikeTypeFilter;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function renderTypeTabs(wrapId, active, onPick) {
+    const wrap = document.getElementById(wrapId);
+    if (!wrap) return;
+    const types = ['all', ...new Set(BIKES.map((b) => b.type))];
+    wrap.innerHTML = types
+      .map((t) => `<button type="button" role="tab" class="${t === active ? 'is-active' : ''}" data-bike-type="${escapeHtml(t)}" aria-selected="${t === active ? 'true' : 'false'}">${t === 'all' ? 'Усі' : escapeHtml(t)}</button>`)
+      .join('');
+    wrap.querySelectorAll('[data-bike-type]').forEach((btn) => {
+      btn.addEventListener('click', () => onPick(btn.dataset.bikeType || 'all'));
     });
   }
 
   function renderBikeTypeFilters() {
-    const wrap = document.getElementById('bike-type-filters');
-    if (!wrap) return;
-    const types = ['all', ...new Set(BIKES.map((b) => b.type))];
-    wrap.innerHTML = types
-      .map((t) => `<button type="button" class="filter-chip${t === bikeTypeFilter ? ' is-active' : ''}" data-bike-type="${escapeHtml(t)}">${t === 'all' ? 'Усе' : escapeHtml(t)}</button>`)
-      .join('');
-    wrap.querySelectorAll('[data-bike-type]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        bikeTypeFilter = btn.dataset.bikeType || 'all';
-        location.hash = bikeTypeFilter === 'all' ? 'bikes' : 'bikes/' + encodeURIComponent(bikeTypeFilter);
-      });
+    renderTypeTabs('bike-type-filters', bikeTypeFilter, (type) => {
+      bikeTypeFilter = type;
+      location.hash = bikeTypeFilter === 'all' ? 'bikes' : 'bikes/' + encodeURIComponent(bikeTypeFilter);
     });
+  }
+
+  function renderHomeTypeFilters() {
+    renderTypeTabs('home-type-filters', homeTypeFilter, (type) => {
+      homeTypeFilter = type;
+      setField('hf-type', type);
+      renderHomeTypeFilters();
+    });
+  }
+
+  function applyCatalogFilters() {
+    formatPriceField(document.getElementById('f-price-min'));
+    formatPriceField(document.getElementById('f-price-max'));
+    catalogApplied = readCatalogForm();
+    renderBikes();
+  }
+
+  function extraFilterIds() {
+    return panelSource === 'home'
+      ? { year: 'hf-year', cc: 'hf-cc', mileage: 'hf-mileage' }
+      : { year: 'f-year', cc: 'f-cc', mileage: 'f-mileage' };
+  }
+
+  function syncPanelChips() {
+    const ids = extraFilterIds();
+    const year = fieldValue(ids.year, '0');
+    const cc = fieldValue(ids.cc, '0');
+    const mileage = fieldValue(ids.mileage, '-1');
+    document.querySelectorAll('#panel-year [data-year]').forEach((btn) => {
+      btn.classList.toggle('is-on', btn.dataset.year === year);
+    });
+    document.querySelectorAll('#panel-cc [data-cc]').forEach((btn) => {
+      btn.classList.toggle('is-on', btn.dataset.cc === cc);
+    });
+    document.querySelectorAll('#panel-mileage [data-mileage]').forEach((btn) => {
+      btn.classList.toggle('is-on', btn.dataset.mileage === mileage);
+    });
+  }
+
+  function openBikeFilters(source) {
+    panelSource = source;
+    mobileMenu?.classList.remove('open');
+    mobileMenu?.setAttribute('aria-hidden', 'true');
+    cartDrawer?.classList.remove('open');
+    wishDrawer?.classList.remove('open');
+    bikeFilterPanel?.classList.add('open');
+    document.getElementById('panel-backdrop')?.classList.add('open');
+    syncPanelChips();
+  }
+
+  function closeBikeFilters() {
+    bikeFilterPanel?.classList.remove('open');
   }
 
   function renderHomeBikes() {
@@ -403,6 +550,7 @@
   function closePanels() {
     cartDrawer?.classList.remove('open');
     wishDrawer?.classList.remove('open');
+    closeBikeFilters();
     document.getElementById('panel-backdrop')?.classList.remove('open');
     mobileMenu?.classList.remove('open');
     mobileMenu?.setAttribute('aria-hidden', 'true');
@@ -622,22 +770,82 @@
       });
     });
 
-    ['f-brand', 'f-condition', 'f-year', 'f-cc', 'f-price', 'f-mileage', 'bike-sort'].forEach((id) => {
-      document.getElementById(id)?.addEventListener('change', renderBikes);
+    ['hf-price-min', 'hf-price-max', 'f-price-min', 'f-price-max'].forEach((id) => {
+      const el = document.getElementById(id);
+      el?.addEventListener('blur', () => formatPriceField(el));
     });
+    document.getElementById('bike-sort')?.addEventListener('change', () => {
+      catalogApplied.sort = fieldValue('bike-sort', 'price-asc');
+      renderBikes();
+    });
+    document.getElementById('bike-show')?.addEventListener('click', applyCatalogFilters);
+    document.getElementById('home-filters-open')?.addEventListener('click', () => openBikeFilters('home'));
+    document.getElementById('bike-filters-open')?.addEventListener('click', () => openBikeFilters('catalog'));
+    document.getElementById('bike-filter-close')?.addEventListener('click', closePanels);
+    document.getElementById('panel-year')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-year]');
+      if (!btn) return;
+      setField(extraFilterIds().year, btn.dataset.year);
+      syncPanelChips();
+    });
+    document.getElementById('panel-cc')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cc]');
+      if (!btn) return;
+      setField(extraFilterIds().cc, btn.dataset.cc);
+      syncPanelChips();
+    });
+    document.getElementById('panel-mileage')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-mileage]');
+      if (!btn) return;
+      setField(extraFilterIds().mileage, btn.dataset.mileage);
+      syncPanelChips();
+    });
+    document.getElementById('panel-reset')?.addEventListener('click', () => {
+      const ids = extraFilterIds();
+      setField(ids.year, '0');
+      setField(ids.cc, '0');
+      setField(ids.mileage, '-1');
+      syncPanelChips();
+    });
+    document.getElementById('panel-show')?.addEventListener('click', () => {
+      if (panelSource === 'home') {
+        document.getElementById('home-finder')?.requestSubmit();
+        return;
+      }
+      closePanels();
+      applyCatalogFilters();
+    });
+    document.getElementById('home-finder')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formatPriceField(document.getElementById('hf-price-min'));
+      formatPriceField(document.getElementById('hf-price-max'));
+      const next = {
+        brand: fieldValue('hf-brand', 'all'),
+        condition: fieldValue('hf-condition', 'all'),
+        year: Number(fieldValue('hf-year', 0) || 0),
+        cc: Number(fieldValue('hf-cc', 0) || 0),
+        priceMin: numPrice(fieldValue('hf-price-min', '')),
+        priceMax: numPrice(fieldValue('hf-price-max', '')),
+        mileage: Number(fieldValue('hf-mileage', -1)),
+        sort: 'price-asc',
+      };
+      writeCatalogForm(next);
+      catalogApplied = next;
+      const type = homeTypeFilter || fieldValue('hf-type', 'all');
+      bikeTypeFilter = type;
+      closePanels();
+      location.hash = type === 'all' ? 'bikes' : 'bikes/' + encodeURIComponent(type);
+    });
+
     document.getElementById('bike-reset')?.addEventListener('click', () => {
-      ['f-brand', 'f-condition'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.value = 'all';
-      });
-      document.getElementById('f-year').value = '0';
-      document.getElementById('f-cc').value = '0';
-      document.getElementById('f-price').value = '0';
-      document.getElementById('f-mileage').value = '-1';
-      document.getElementById('bike-sort').value = 'price-asc';
+      catalogApplied = defaultCatalogFilters();
+      writeCatalogForm(catalogApplied);
       bikeTypeFilter = 'all';
       if ((location.hash || '').replace('#', '') !== 'bikes') location.hash = 'bikes';
-      else renderBikes();
+      else {
+        renderBikeTypeFilters();
+        renderBikes();
+      }
     });
 
     document.getElementById('bike-prev-img')?.addEventListener('click', () => setBikeImage(currentBikeImage - 1));
@@ -719,8 +927,12 @@
       BIKES = Array.isArray(bikes) ? bikes : [];
       SHOP = Array.isArray(shop) ? shop : [];
       fillSelect('f-brand', [...new Set(BIKES.map((b) => b.brand))].sort());
+      fillSelect('hf-brand', [...new Set(BIKES.map((b) => b.brand))].sort());
+      fillSelect('hf-type', [...new Set(BIKES.map((b) => b.type))]);
       bindUi();
       bindCategoryCarousel();
+      renderHomeStats();
+      renderHomeTypeFilters();
       renderBikeTypeFilters();
       renderHomeBikes();
       renderBikes();
