@@ -37,6 +37,23 @@
     syncWishButtons();
   }
 
+  function currentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  function applyTheme(theme) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('mh-theme', next); } catch (_) {}
+    document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+      const on = btn.dataset.themeSet === next;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) toggle.setAttribute('aria-label', next === 'dark' ? 'Світла тема' : 'Темна тема');
+  }
+
   function updateBadges() {
     const c = document.getElementById('cart-count');
     const w = document.getElementById('wish-count');
@@ -72,15 +89,14 @@
   }
 
   function bikeCardMarkup(b) {
-    const inStock = b.inStock !== false;
-    const badge = inStock
-      ? '<span class="badge badge--ok">В наявності</span>'
-      : '<span class="badge badge--order">Під замовлення</span>';
+    const badge = b.inStock === false
+      ? '<div class="product-badges"><span class="badge badge--order">Під замовлення</span></div>'
+      : '';
     return `
     <article class="product product--bike">
       <a href="#bike/${escapeHtml(b.id)}" class="product-link" data-nav="bike" data-bike="${escapeHtml(b.id)}">
         <div class="product-img">
-          <div class="product-badges">${badge}</div>
+          ${badge}
           <img src="${escapeHtml(b.images[0])}" alt="${escapeHtml(b.name)}" loading="lazy">
           <span class="product-price-pill">${escapeHtml(b.price)}</span>
         </div>
@@ -696,6 +712,10 @@
     document.querySelectorAll('.page').forEach((pg) => pg.classList.toggle('active', pg.dataset.page === name));
     document.body.classList.toggle('home-on', name === 'home');
     document.body.classList.toggle('product-on', name === 'product' || name === 'bike');
+    const current = name === 'bike' ? 'bikes' : name === 'product' ? '' : name;
+    document.querySelectorAll('.site-nav a[data-nav], .mobile-menu nav a[data-nav]').forEach((link) => {
+      link.classList.toggle('is-current', Boolean(current) && link.getAttribute('data-nav') === current);
+    });
     closePanels();
     updateStuck();
     window.scrollTo(0, 0);
@@ -879,6 +899,15 @@
 
     document.getElementById('btn-cart')?.addEventListener('click', openCart);
     document.getElementById('btn-wish')?.addEventListener('click', openWish);
+    applyTheme(currentTheme());
+    document.getElementById('theme-switch')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-theme-set]');
+      if (!btn) return;
+      applyTheme(btn.dataset.themeSet);
+    });
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+    });
     document.getElementById('btn-search')?.addEventListener('click', () => {
       location.hash = 'bikes';
     });
